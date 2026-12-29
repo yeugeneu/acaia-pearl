@@ -45,15 +45,17 @@ public final class RecipeStore {
         let merged = BuiltInRecipes.all + savedCustom
         self.recipes = merged
 
+        let selectedID: UUID
         if let savedIDString = defaults.string(forKey: Self.selectedRecipeIDKey),
            let savedID = UUID(uuidString: savedIDString),
            merged.contains(where: { $0.id == savedID }) {
-            self.selectedRecipeID = savedID
+            selectedID = savedID
         } else {
-            self.selectedRecipeID = BuiltInRecipes.hoffmannV60.id
+            selectedID = BuiltInRecipes.hoffmannV60.id
         }
+        self.selectedRecipeID = selectedID
 
-        let initialRecipe = merged.first(where: { $0.id == self.selectedRecipeID }) ?? BuiltInRecipes.hoffmannV60
+        let initialRecipe = merged.first(where: { $0.id == selectedID }) ?? BuiltInRecipes.hoffmannV60
         let storedDose = defaults.double(forKey: Self.doseKey)
         let storedRatio = defaults.double(forKey: Self.ratioKey)
 
