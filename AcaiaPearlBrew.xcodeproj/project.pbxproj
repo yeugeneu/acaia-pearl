@@ -27,6 +27,9 @@
 		B10000010000000000000012 /* RecipeEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000011 /* RecipeEditorView.swift */; };
 		B10000010000000000000013 /* RatioCalculatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000012 /* RatioCalculatorView.swift */; };
 		B10000010000000000000014 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000013 /* SettingsSheet.swift */; };
+		B10000010000000000000015 /* BrewTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000014 /* BrewTheme.swift */; };
+		B10000010000000000000016 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000015 /* Localization.swift */; };
+		B10000010000000000000017 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000016 /* Localizable.xcstrings */; };
 		B20000010000000000000001 /* RatioCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000001 /* RatioCalculatorTests.swift */; };
 		B20000010000000000000002 /* FlowRateEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000002 /* FlowRateEstimatorTests.swift */; };
 		B20000010000000000000003 /* BrewSessionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000003 /* BrewSessionEngineTests.swift */; };
@@ -64,6 +67,9 @@
 		F10000010000000000000011 /* RecipeEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEditorView.swift; sourceTree = "<group>"; };
 		F10000010000000000000012 /* RatioCalculatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatioCalculatorView.swift; sourceTree = "<group>"; };
 		F10000010000000000000013 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		F10000010000000000000014 /* BrewTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewTheme.swift; sourceTree = "<group>"; };
+		F10000010000000000000015 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		F10000010000000000000016 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F20000010000000000000001 /* RatioCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatioCalculatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000002 /* FlowRateEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRateEstimatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000003 /* BrewSessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewSessionEngineTests.swift; sourceTree = "<group>"; };
@@ -111,12 +117,22 @@
 			children = (
 				F10000010000000000000001 /* AcaiaPearlBrewApp.swift */,
 				F10000010000000000000002 /* Assets.xcassets */,
+				F10000010000000000000016 /* Localizable.xcstrings */,
+				G10000010000000000000006 /* Theme */,
 				G10000010000000000000002 /* Models */,
 				G10000010000000000000003 /* Engine */,
 				G10000010000000000000004 /* Services */,
 				G10000010000000000000005 /* Views */,
 			);
 			path = AcaiaPearlBrew;
+			sourceTree = "<group>";
+		};
+		G10000010000000000000006 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				F10000010000000000000014 /* BrewTheme.swift */,
+			);
+			path = Theme;
 			sourceTree = "<group>";
 		};
 		G10000010000000000000002 /* Models */ = {
@@ -146,6 +162,7 @@
 				F1000001000000000000000A /* HapticsService.swift */,
 				F1000001000000000000000B /* ScaleService.swift */,
 				F1000001000000000000000C /* BrewCoordinator.swift */,
+				F10000010000000000000015 /* Localization.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -241,6 +258,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"zh-Hant",
 				Base,
 			);
 			mainGroup = G00000010000000000000001;
@@ -263,6 +281,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B10000010000000000000003 /* Assets.xcassets in Resources */,
+				B10000010000000000000017 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -291,6 +310,8 @@
 				B10000010000000000000012 /* RecipeEditorView.swift in Sources */,
 				B10000010000000000000013 /* RatioCalculatorView.swift in Sources */,
 				B10000010000000000000014 /* SettingsSheet.swift in Sources */,
+				B10000010000000000000015 /* BrewTheme.swift in Sources */,
+				B10000010000000000000016 /* Localization.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -20,7 +20,8 @@ struct AcaiaPearlBrewApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(coordinator: coordinator)
-                .tint(Color("AccentColor"))
+                .tint(BrewTheme.accent)
+                .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
     }
 }

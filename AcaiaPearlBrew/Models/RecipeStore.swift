@@ -108,25 +108,25 @@ public final class RecipeStore {
 
     /// Duplicates any recipe (built-in or custom) into an editable custom copy.
     @discardableResult
-    public func duplicateRecipe(_ recipe: BrewRecipe) -> BrewRecipe {
+    public func duplicateRecipe(_ recipe: BrewRecipe, locale: Locale = .autoupdatingCurrent) -> BrewRecipe {
         let copy = BrewRecipe(
             id: UUID(),
-            name: "\(recipe.name) Copy",
+            name: "\(recipe.displayName(in: locale)) Copy",
             author: recipe.author.isEmpty ? "Custom" : recipe.author,
             method: recipe.method,
             defaultDoseGrams: recipe.defaultDoseGrams,
             defaultRatio: recipe.defaultRatio,
             waterTemperatureCelsius: recipe.waterTemperatureCelsius,
             grindSizeDescription: recipe.grindSizeDescription,
-            notes: recipe.notes,
+            notes: recipe.displayNotes(in: locale),
             stages: recipe.stages.map {
                 PourStage(
                     id: UUID(),
-                    name: $0.name,
+                    name: $0.displayName(in: locale),
                     kind: $0.kind,
                     waterFraction: $0.waterFraction,
                     durationSeconds: $0.durationSeconds,
-                    note: $0.note
+                    note: $0.displayNote(in: locale)
                 )
             },
             isBuiltIn: false

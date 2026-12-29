@@ -5,6 +5,7 @@ struct BrewView: View {
     @Binding var showingScaleSheet: Bool
     @Binding var showingSettingsSheet: Bool
     let onOpenCalculator: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -23,12 +24,13 @@ struct BrewView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(BrewTheme.canvasBackground.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
                 bottomControlBar
             }
-            .navigationTitle("Pour Over")
+            .navigationTitle(L10n.text("nav.pourOver", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(BrewTheme.canvasBackground, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -36,10 +38,11 @@ struct BrewView: View {
                     } label: {
                         HStack(spacing: 6) {
                             Circle()
-                                .fill(coordinator.scaleService.isConnected ? Color.green : Color.orange)
+                                .fill(coordinator.scaleService.isConnected ? BrewTheme.sage : BrewTheme.cremaGold)
                                 .frame(width: 8, height: 8)
-                            Text(coordinator.scaleService.connectedScaleName ?? "Connect Scale")
+                            Text(coordinator.scaleService.connectedScaleName ?? L10n.text("brew.connectScale", locale: locale))
                                 .font(.subheadline.weight(.medium))
+                                .foregroundStyle(BrewTheme.primaryText)
                                 .lineLimit(1)
                         }
                     }
@@ -49,8 +52,9 @@ struct BrewView: View {
                         showingSettingsSheet = true
                     } label: {
                         Image(systemName: "gearshape")
+                            .foregroundStyle(BrewTheme.primaryText)
                     }
-                    .accessibilityLabel("Settings")
+                    .accessibilityLabel(L10n.text("nav.settings", locale: locale))
                 }
             }
         }
@@ -62,36 +66,38 @@ struct BrewView: View {
         HStack(spacing: 12) {
             if coordinator.scaleService.isConnected {
                 Label(
-                    coordinator.scaleService.transportMode == .simulated ? "Simulated Scale" : "Acaia Connected",
+                    coordinator.scaleService.transportMode == .simulated
+                        ? L10n.text("brew.simulatedScale", locale: locale)
+                        : L10n.text("brew.acaiaConnected", locale: locale),
                     systemImage: coordinator.scaleService.transportMode == .simulated
                         ? "waveform.path.ecg"
                         : "dot.radiowaves.left.and.right"
                 )
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BrewTheme.secondaryText)
 
                 Spacer()
 
                 if let battery = coordinator.scaleService.batteryPercent {
                     Label("\(battery)%", systemImage: batterySymbol(for: battery))
                         .font(.caption.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(battery < 20 ? .red : .secondary)
+                        .foregroundStyle(battery < 20 ? BrewTheme.terracotta : BrewTheme.secondaryText)
                 }
             } else {
-                Label("No scale connected", systemImage: "antenna.radiowaves.left.and.right.slash")
+                Label(L10n.text("brew.noScaleConnected", locale: locale), systemImage: "antenna.radiowaves.left.and.right.slash")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BrewTheme.secondaryText)
 
                 Spacer()
 
-                Button("Connect") {
+                Button(L10n.text("brew.connect", locale: locale)) {
                     showingScaleSheet = true
                 }
                 .font(.caption.weight(.semibold))
                 .buttonStyle(.bordered)
                 .controlSize(.mini)
 
-                Button("Simulate") {
+                Button(L10n.text("brew.simulate", locale: locale)) {
                     Task {
                         await coordinator.scaleService.connectSimulatedScale()
                     }
@@ -101,22 +107,24 @@ struct BrewView: View {
                 .controlSize(.mini)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .background(.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .cozyCard(cornerRadius: 14, padding: 12)
     }
 
     private var ounceWarningBanner: some View {
         HStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
-            Text("Scale is reporting ounces — readings are automatically converted to grams.")
+                .foregroundStyle(BrewTheme.honeyWarning)
+            Text(L10n.text("brew.ounceWarning", locale: locale))
                 .font(.caption)
-                .foregroundStyle(.primary)
+                .foregroundStyle(BrewTheme.primaryText)
             Spacer()
         }
         .padding(12)
-        .background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(BrewTheme.honeyWarning.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(BrewTheme.honeyWarning.opacity(0.35), lineWidth: 1)
+        )
     }
 
     // MARK: - Recipe Summary Card
@@ -130,28 +138,36 @@ struct BrewView: View {
         return HStack(spacing: 12) {
             Image(systemName: recipe.method.systemImage)
                 .font(.title3)
-                .foregroundStyle(Color("AccentColor"))
-                .frame(width: 38, height: 38)
-                .background(Color("AccentColor").opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .foregroundStyle(BrewTheme.accent)
+                .frame(width: 40, height: 40)
+                .background(BrewTheme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(recipe.name)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(recipe.displayName(in: locale))
                     .font(.headline)
-                Text("\(formatDose(dose))g coffee  •  \(water)g water  •  1:\(String(format: "%.1f", ratio))")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BrewTheme.primaryText)
+                Text(
+                    L10n.format(
+                        "brew.recipeSummaryFormat",
+                        locale: locale,
+                        formatDose(dose),
+                        water,
+                        String(format: "%.1f", ratio)
+                    )
+                )
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(BrewTheme.secondaryText)
             }
 
             Spacer()
 
-            Button("Scale", action: onOpenCalculator)
+            Button(L10n.text("brew.scaleAction", locale: locale), action: onOpenCalculator)
                 .font(.caption.weight(.semibold))
                 .buttonStyle(.bordered)
                 .controlSize(.small)
                 .disabled(coordinator.phase == .brewing || coordinator.phase == .armed)
         }
-        .padding(14)
-        .background(.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .cozyCard(cornerRadius: 16, padding: 14)
     }
 
     // MARK: - Live Telemetry Card
@@ -162,78 +178,83 @@ struct BrewView: View {
         return VStack(spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("WEIGHT")
+                    Text(L10n.text("brew.metric.weight", locale: locale))
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .tracking(0.8)
+                        .foregroundStyle(BrewTheme.secondaryText)
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
                         Text(String(format: "%.1f", coordinator.currentWeightGrams))
-                            .font(.system(size: 52, weight: .bold, design: .rounded))
+                            .font(.system(size: 54, weight: .bold, design: .rounded))
+                            .foregroundStyle(BrewTheme.primaryText)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                         Text("g")
                             .font(.title2.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
                 }
 
                 Spacer()
 
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text("TARGET")
+                    Text(L10n.text("brew.metric.target", locale: locale))
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .tracking(0.8)
+                        .foregroundStyle(BrewTheme.secondaryText)
                     Text("\(targetWater) g")
                         .font(.title2.weight(.bold).monospacedDigit())
-                        .foregroundStyle(Color("AccentColor"))
+                        .foregroundStyle(BrewTheme.accent)
                 }
             }
 
             ProgressView(value: coordinator.overallWaterProgress)
-                .tint(Color("AccentColor"))
+                .tint(BrewTheme.accent)
                 .scaleEffect(x: 1, y: 1.8, anchor: .center)
 
             Divider()
+                .overlay(BrewTheme.cardBorder)
 
             HStack {
                 telemetryMetric(
-                    title: "TIMER",
+                    title: L10n.text("brew.metric.timer", locale: locale),
                     value: coordinator.formattedElapsedTime,
                     unit: nil
                 )
                 Spacer()
-                Divider().frame(height: 30)
+                Divider().frame(height: 30).overlay(BrewTheme.cardBorder)
                 Spacer()
                 telemetryMetric(
-                    title: "FLOW RATE",
+                    title: L10n.text("brew.metric.flowRate", locale: locale),
                     value: String(format: "%.1f", coordinator.flowRateGramsPerSecond),
                     unit: "g/s"
                 )
                 Spacer()
-                Divider().frame(height: 30)
+                Divider().frame(height: 30).overlay(BrewTheme.cardBorder)
                 Spacer()
                 telemetryMetric(
-                    title: "STAGE",
+                    title: L10n.text("brew.metric.stage", locale: locale),
                     value: stageCounterText,
                     unit: nil
                 )
             }
         }
-        .padding(18)
-        .background(.background, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .cozyCard(cornerRadius: 22, padding: 20, hero: true)
     }
 
     private func telemetryMetric(title: String, value: String, unit: String?) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: 3) {
             Text(title)
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .tracking(0.6)
+                .foregroundStyle(BrewTheme.secondaryText)
             HStack(alignment: .lastTextBaseline, spacing: 2) {
                 Text(value)
                     .font(.title3.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(BrewTheme.primaryText)
                 if let unit {
                     Text(unit)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                 }
             }
         }
@@ -259,31 +280,35 @@ struct BrewView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(style.headline)
                         .font(.headline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(BrewTheme.primaryText)
                     Text(style.detail)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                 }
 
                 Spacer()
             }
 
-            if coordinator.phase == .brewing, let stage = coordinator.activeStage, !stage.stage.note.isEmpty {
-                Text(stage.stage.note)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 2)
+            if coordinator.phase == .brewing, let stage = coordinator.activeStage {
+                let note = stage.stage.displayNote(in: locale)
+                if !note.isEmpty {
+                    Text(note)
+                        .font(.caption)
+                        .foregroundStyle(BrewTheme.secondaryText)
+                        .padding(.top, 2)
+                }
             }
 
             if coordinator.phase == .armed {
                 HStack {
                     ProgressView()
                         .controlSize(.small)
-                    Text("Listening for pour on scale…")
+                        .tint(BrewTheme.terracotta)
+                    Text(L10n.text("brew.listeningForPour", locale: locale))
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                     Spacer()
-                    Button("Start Now") {
+                    Button(L10n.text("brew.startNow", locale: locale)) {
                         Task { await coordinator.startBrewImmediately() }
                     }
                     .font(.caption.weight(.semibold))
@@ -294,9 +319,9 @@ struct BrewView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(style.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(style.tint.opacity(0.13), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(style.tint.opacity(0.35), lineWidth: 1)
         )
     }
@@ -306,20 +331,26 @@ struct BrewView: View {
     private var stageTimelineCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Pour Timeline")
+                Text(L10n.text("brew.pourTimeline", locale: locale))
                     .font(.headline)
+                    .foregroundStyle(BrewTheme.primaryText)
                 Spacer()
-                Text("Total \(BrewCoordinator.formatTime(coordinator.engine.totalRecipeDurationSeconds))")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                Text(
+                    L10n.format(
+                        "brew.totalTimeFormat",
+                        locale: locale,
+                        BrewCoordinator.formatTime(coordinator.engine.totalRecipeDurationSeconds)
+                    )
+                )
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(BrewTheme.secondaryText)
             }
 
             ForEach(coordinator.scaledStages) { stage in
                 stageRow(stage)
             }
         }
-        .padding(16)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .cozyCard(cornerRadius: 18, padding: 16)
     }
 
     private func stageRow(_ stage: ScaledPourStage) -> some View {
@@ -336,7 +367,7 @@ struct BrewView: View {
         return HStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(isCompleted ? Color.green : (isActive ? Color("AccentColor") : Color(.tertiarySystemFill)))
+                    .fill(isCompleted ? BrewTheme.sage : (isActive ? BrewTheme.accent : BrewTheme.elevatedSurface))
                     .frame(width: 28, height: 28)
 
                 if isCompleted {
@@ -346,17 +377,17 @@ struct BrewView: View {
                 } else {
                     Image(systemName: stage.stage.kind.systemImage)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(isActive ? .white : .secondary)
+                        .foregroundStyle(isActive ? .white : BrewTheme.secondaryText)
                 }
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(stage.stage.name)
+                Text(stage.stage.displayName(in: locale))
                     .font(.subheadline.weight(isActive ? .bold : .medium))
-                    .foregroundStyle(isActive ? .primary : (isCompleted ? .secondary : .primary))
+                    .foregroundStyle(isActive ? BrewTheme.primaryText : (isCompleted ? BrewTheme.secondaryText : BrewTheme.primaryText))
                 Text("\(BrewCoordinator.formatTime(stage.startTimeSeconds)) – \(BrewCoordinator.formatTime(stage.endTimeSeconds))")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BrewTheme.secondaryText)
             }
 
             Spacer()
@@ -365,22 +396,22 @@ struct BrewView: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("\(Int(stage.cumulativeTargetGrams.rounded())) g")
                         .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(isActive ? Color("AccentColor") : .primary)
+                        .foregroundStyle(isActive ? BrewTheme.accent : BrewTheme.primaryText)
                     Text("+\(Int(stage.stageWaterGrams.rounded())) g")
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                 }
             } else {
-                Text(stage.stage.kind.rawValue)
+                Text(stage.stage.kind.localizedName(in: locale))
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BrewTheme.secondaryText)
             }
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 10)
         .background(
             isActive
-                ? Color("AccentColor").opacity(0.10)
+                ? BrewTheme.accent.opacity(0.11)
                 : Color.clear,
             in: RoundedRectangle(cornerRadius: 12, style: .continuous)
         )
@@ -394,10 +425,12 @@ struct BrewView: View {
         return VStack(spacing: 10) {
             if coordinator.phase == .idle || coordinator.phase == .completed {
                 Toggle(isOn: $settings.autoStartEnabled) {
-                    Label("Auto-Tare & Auto-Start on First Pour", systemImage: "wand.and.stars")
+                    Label(L10n.text("brew.autoStartToggle", locale: locale), systemImage: "wand.and.stars")
                         .font(.caption.weight(.medium))
+                        .foregroundStyle(BrewTheme.primaryText)
                 }
                 .toggleStyle(.switch)
+                .tint(BrewTheme.accent)
                 .controlSize(.small)
                 .onChange(of: settings.autoStartEnabled) { _, _ in
                     coordinator.syncRecipeAndSettings()
@@ -408,7 +441,7 @@ struct BrewView: View {
                 Button {
                     Task { await coordinator.tareScale() }
                 } label: {
-                    Label("Tare", systemImage: "0.circle")
+                    Label(L10n.text("brew.tare", locale: locale), systemImage: "0.circle")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -422,7 +455,12 @@ struct BrewView: View {
         .padding(.horizontal)
         .padding(.top, 10)
         .padding(.bottom, 12)
-        .background(.ultraThinMaterial)
+        .background(BrewTheme.cardSurface.opacity(0.95))
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(BrewTheme.cardBorder)
+                .frame(height: 1)
+        }
     }
 
     @ViewBuilder
@@ -434,8 +472,8 @@ struct BrewView: View {
             } label: {
                 Label(
                     coordinator.settings.autoStartEnabled && coordinator.scaleService.isConnected
-                        ? "Arm Brew"
-                        : "Start Brew",
+                        ? L10n.text("brew.armBrew", locale: locale)
+                        : L10n.text("brew.startBrew", locale: locale),
                     systemImage: "play.fill"
                 )
                 .font(.headline)
@@ -448,7 +486,7 @@ struct BrewView: View {
             Button(role: .destructive) {
                 Task { await coordinator.resetBrew() }
             } label: {
-                Label("Cancel", systemImage: "xmark")
+                Label(L10n.text("common.cancel", locale: locale), systemImage: "xmark")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -460,7 +498,7 @@ struct BrewView: View {
                 Button {
                     Task { await coordinator.pauseBrew() }
                 } label: {
-                    Label("Pause", systemImage: "pause.fill")
+                    Label(L10n.text("brew.pause", locale: locale), systemImage: "pause.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -476,7 +514,7 @@ struct BrewView: View {
                         .padding(.horizontal, 14)
                 }
                 .buttonStyle(.bordered)
-                .accessibilityLabel("Finish Brew")
+                .accessibilityLabel(L10n.text("brew.finishBrew", locale: locale))
             }
 
         case .paused:
@@ -484,7 +522,7 @@ struct BrewView: View {
                 Button {
                     Task { await coordinator.resumeBrew() }
                 } label: {
-                    Label("Resume", systemImage: "play.fill")
+                    Label(L10n.text("brew.resume", locale: locale), systemImage: "play.fill")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
@@ -500,14 +538,14 @@ struct BrewView: View {
                         .padding(.horizontal, 14)
                 }
                 .buttonStyle(.bordered)
-                .accessibilityLabel("Reset Brew")
+                .accessibilityLabel(L10n.text("brew.resetBrew", locale: locale))
             }
 
         case .completed:
             Button {
                 Task { await coordinator.resetBrew() }
             } label: {
-                Label("New Brew", systemImage: "arrow.counterclockwise")
+                Label(L10n.text("brew.newBrew", locale: locale), systemImage: "arrow.counterclockwise")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -526,64 +564,83 @@ struct BrewView: View {
     }
 
     private func guidancePresentation(for guidance: PourGuidance) -> GuidanceStyle {
+        let localizedStageName = coordinator.activeStage?.stage.displayName(in: locale)
+        let localizedNextStageName = coordinator.nextStage?.stage.displayName(in: locale)
+
         switch guidance {
         case .readyToStart:
             return GuidanceStyle(
                 icon: "sparkles",
-                headline: "Ready to Brew",
-                detail: "Place dripper & ground coffee on your Acaia Pearl, then tap Arm Brew.",
-                tint: Color("AccentColor")
+                headline: L10n.text("guidance.ready.headline", locale: locale),
+                detail: L10n.text("guidance.ready.detail", locale: locale),
+                tint: BrewTheme.accent
             )
         case .waitingForFirstPour(let threshold):
             return GuidanceStyle(
                 icon: "drop.circle",
-                headline: "Auto-Tared — Start Pouring",
-                detail: "Timer starts automatically once \(String(format: "%.1f", threshold)) g of water hits the bed.",
-                tint: .blue
+                headline: L10n.text("guidance.waiting.headline", locale: locale),
+                detail: L10n.format("guidance.waiting.detailFormat", locale: locale, String(format: "%.1f", threshold)),
+                tint: BrewTheme.terracotta
             )
         case .pourToTarget(let stageName, let remaining, let target):
+            let displayName = localizedStageName ?? stageName
             return GuidanceStyle(
                 icon: "drop.fill",
-                headline: "\(stageName) — Pour to \(Int(target.rounded())) g",
-                detail: "\(Int(remaining.rounded())) g remaining in this stage.",
-                tint: Color("AccentColor")
+                headline: L10n.format("guidance.pour.headlineFormat", locale: locale, displayName, Int(target.rounded())),
+                detail: L10n.format("guidance.pour.detailFormat", locale: locale, Int(remaining.rounded())),
+                tint: BrewTheme.accent
             )
         case .slowDownNearTarget(let stageName, let remaining, let target):
+            let displayName = localizedStageName ?? stageName
             return GuidanceStyle(
                 icon: "tortoise.fill",
-                headline: "Slow Down — Almost at \(Int(target.rounded())) g",
-                detail: "Only \(String(format: "%.1f", max(0, remaining))) g left for \(stageName).",
-                tint: .yellow
+                headline: L10n.format("guidance.slowDown.headlineFormat", locale: locale, Int(target.rounded())),
+                detail: L10n.format(
+                    "guidance.slowDown.detailFormat",
+                    locale: locale,
+                    String(format: "%.1f", max(0, remaining)),
+                    displayName
+                ),
+                tint: BrewTheme.honeyWarning
             )
         case .holdUntilNextStage(let stageName, let nextName, let seconds):
-            let nextText = nextName.map { "Next: \($0) in \(BrewCoordinator.formatTime(seconds))" }
-                ?? "Hold for \(BrewCoordinator.formatTime(seconds))"
+            let displayName = localizedStageName ?? stageName
+            let displayNext = localizedNextStageName ?? nextName
+            let timeText = BrewCoordinator.formatTime(seconds)
+            let detail = displayNext.map {
+                L10n.format("guidance.hold.nextFormat", locale: locale, $0, timeText)
+            } ?? L10n.format("guidance.hold.waitFormat", locale: locale, timeText)
             return GuidanceStyle(
                 icon: "checkmark.circle.fill",
-                headline: "\(stageName) Target Reached",
-                detail: nextText,
-                tint: .green
+                headline: L10n.format("guidance.hold.headlineFormat", locale: locale, displayName),
+                detail: detail,
+                tint: BrewTheme.sage
             )
         case .drawdown(let seconds):
             return GuidanceStyle(
                 icon: "hourglass",
-                headline: "Drawdown",
-                detail: "Let coffee drain cleanly — \(BrewCoordinator.formatTime(seconds)) remaining.",
-                tint: .indigo
+                headline: L10n.text("guidance.drawdown.headline", locale: locale),
+                detail: L10n.format("guidance.drawdown.detailFormat", locale: locale, BrewCoordinator.formatTime(seconds)),
+                tint: BrewTheme.spicedPlum
             )
         case .paused:
             return GuidanceStyle(
                 icon: "pause.circle.fill",
-                headline: "Brew Paused",
-                detail: "Tap Resume when ready, or Reset to start fresh.",
-                tint: .secondary
+                headline: L10n.text("guidance.paused.headline", locale: locale),
+                detail: L10n.text("guidance.paused.detail", locale: locale),
+                tint: BrewTheme.secondaryText
             )
         case .finished(let finalWeight, let totalTime):
             return GuidanceStyle(
                 icon: "cup.and.saucer.fill",
-                headline: "Brew Complete",
-                detail: "\(String(format: "%.1f", finalWeight)) g in \(BrewCoordinator.formatTime(totalTime)). Enjoy!",
-                tint: .green
+                headline: L10n.text("guidance.finished.headline", locale: locale),
+                detail: L10n.format(
+                    "guidance.finished.detailFormat",
+                    locale: locale,
+                    String(format: "%.1f", finalWeight),
+                    BrewCoordinator.formatTime(totalTime)
+                ),
+                tint: BrewTheme.sage
             )
         }
     }

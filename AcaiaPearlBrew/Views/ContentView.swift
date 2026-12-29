@@ -8,6 +8,7 @@ enum AppTab: Hashable {
 
 struct ContentView: View {
     @Bindable var coordinator: BrewCoordinator
+    @Environment(\.locale) private var locale
     @State private var selectedTab: AppTab = .brew
     @State private var showingScaleSheet = false
     @State private var showingSettingsSheet = false
@@ -21,7 +22,7 @@ struct ContentView: View {
                 onOpenCalculator: { selectedTab = .calculator }
             )
             .tabItem {
-                Label("Brew", systemImage: "cup.and.saucer.fill")
+                Label(L10n.text("tab.brew", locale: locale), systemImage: "cup.and.saucer.fill")
             }
             .tag(AppTab.brew)
 
@@ -34,7 +35,7 @@ struct ContentView: View {
                 }
             )
             .tabItem {
-                Label("Recipes", systemImage: "list.bullet.rectangle.portrait")
+                Label(L10n.text("tab.recipes", locale: locale), systemImage: "list.bullet.rectangle.portrait")
             }
             .tag(AppTab.recipes)
 
@@ -51,17 +52,22 @@ struct ContentView: View {
                 }
             )
             .tabItem {
-                Label("Calculator", systemImage: "scalemass.fill")
+                Label(L10n.text("tab.calculator", locale: locale), systemImage: "scalemass.fill")
             }
             .tag(AppTab.calculator)
         }
+        .tint(BrewTheme.accent)
         .sheet(isPresented: $showingScaleSheet) {
             ScaleConnectionSheet(scaleService: coordinator.scaleService)
+                .tint(BrewTheme.accent)
+                .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
         .sheet(isPresented: $showingSettingsSheet) {
             SettingsSheet(settings: coordinator.settings) {
                 coordinator.syncRecipeAndSettings()
             }
+            .tint(BrewTheme.accent)
+            .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
         .onChange(of: coordinator.recipeStore.recipes) { _, _ in
             coordinator.syncRecipeAndSettings()

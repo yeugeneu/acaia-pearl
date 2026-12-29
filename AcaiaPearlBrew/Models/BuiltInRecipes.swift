@@ -31,45 +31,59 @@ public enum BuiltInRecipes {
                 kind: .bloom,
                 waterFraction: 0.20,
                 durationSeconds: 45,
-                note: "Wet all grounds evenly, give a gentle swirl, and let degas until 0:45."
+                note: "Wet all grounds evenly, give a gentle swirl, and let degas until 0:45.",
+                nameLocalizationKey: "recipe.hoffmann.s1.name",
+                noteLocalizationKey: "recipe.hoffmann.s1.note"
             ),
             PourStage(
                 name: "Second Pour",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 25,
-                note: "Pour steadily in concentric circles to raise the water level."
+                note: "Pour steadily in concentric circles to raise the water level.",
+                nameLocalizationKey: "recipe.hoffmann.s2.name",
+                noteLocalizationKey: "recipe.hoffmann.s2.note"
             ),
             PourStage(
                 name: "Third Pour",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 20,
-                note: "Keep the stream gentle and close to the slurry."
+                note: "Keep the stream gentle and close to the slurry.",
+                nameLocalizationKey: "recipe.hoffmann.s3.name",
+                noteLocalizationKey: "recipe.hoffmann.s3.note"
             ),
             PourStage(
                 name: "Fourth Pour",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 20,
-                note: "Maintain steady flow around the center and outer edges."
+                note: "Maintain steady flow around the center and outer edges.",
+                nameLocalizationKey: "recipe.hoffmann.s4.name",
+                noteLocalizationKey: "recipe.hoffmann.s4.note"
             ),
             PourStage(
                 name: "Final Pour",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 20,
-                note: "Reach target brew weight, then give one gentle swirl to flatten the bed."
+                note: "Reach target brew weight, then give one gentle swirl to flatten the bed.",
+                nameLocalizationKey: "recipe.hoffmann.s5.name",
+                noteLocalizationKey: "recipe.hoffmann.s5.note"
             ),
             PourStage(
                 name: "Drawdown",
                 kind: .drawdown,
                 waterFraction: 0.0,
                 durationSeconds: 50,
-                note: "Allow the coffee bed to drain cleanly."
+                note: "Allow the coffee bed to drain cleanly.",
+                nameLocalizationKey: "recipe.hoffmann.s6.name",
+                noteLocalizationKey: "recipe.hoffmann.s6.note"
             ),
         ],
-        isBuiltIn: true
+        isBuiltIn: true,
+        nameLocalizationKey: "recipe.hoffmann.name",
+        notesLocalizationKey: "recipe.hoffmann.notes"
     )
 
     /// 4:6 V60 recipe (20g : 300g, 1:15).
@@ -89,38 +103,50 @@ public enum BuiltInRecipes {
                 kind: .bloom,
                 waterFraction: 0.167,
                 durationSeconds: 45,
-                note: "Pour slowly to saturate the coarse bed and wait for drawdown."
+                note: "Pour slowly to saturate the coarse bed and wait for drawdown.",
+                nameLocalizationKey: "recipe.kasuya.s1.name",
+                noteLocalizationKey: "recipe.kasuya.s1.note"
             ),
             PourStage(
                 name: "Sweetness Pour (Balance 2)",
                 kind: .pour,
                 waterFraction: 0.233,
                 durationSeconds: 45,
-                note: "Completes the first 40% of water for rounder sweetness."
+                note: "Completes the first 40% of water for rounder sweetness.",
+                nameLocalizationKey: "recipe.kasuya.s2.name",
+                noteLocalizationKey: "recipe.kasuya.s2.note"
             ),
             PourStage(
                 name: "Strength Pour 1",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 45,
-                note: "Wait until slurry nears the bed before starting this pour."
+                note: "Wait until slurry nears the bed before starting this pour.",
+                nameLocalizationKey: "recipe.kasuya.s3.name",
+                noteLocalizationKey: "recipe.kasuya.s3.note"
             ),
             PourStage(
                 name: "Strength Pour 2",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 45,
-                note: "Steady spiral pour from center outward."
+                note: "Steady spiral pour from center outward.",
+                nameLocalizationKey: "recipe.kasuya.s4.name",
+                noteLocalizationKey: "recipe.kasuya.s4.note"
             ),
             PourStage(
                 name: "Final Strength Pour",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 30,
-                note: "Finish at target weight and let drain cleanly."
+                note: "Finish at target weight and let drain cleanly.",
+                nameLocalizationKey: "recipe.kasuya.s5.name",
+                noteLocalizationKey: "recipe.kasuya.s5.note"
             ),
         ],
-        isBuiltIn: true
+        isBuiltIn: true,
+        nameLocalizationKey: "recipe.kasuya.name",
+        notesLocalizationKey: "recipe.kasuya.notes"
     )
 
     /// Classic Chemex 2-cup recipe (30g : 500g, 1:16.7).
@@ -140,38 +166,50 @@ public enum BuiltInRecipes {
                 kind: .bloom,
                 waterFraction: 0.14,
                 durationSeconds: 45,
-                note: "Saturate grounds thoroughly and let CO2 escape."
+                note: "Saturate grounds thoroughly and let CO2 escape.",
+                nameLocalizationKey: "recipe.chemex.s1.name",
+                noteLocalizationKey: "recipe.chemex.s1.note"
             ),
             PourStage(
                 name: "First Main Pour",
                 kind: .pour,
                 waterFraction: 0.36,
                 durationSeconds: 60,
-                note: "Pour slowly in the center, spiraling outward while avoiding paper walls."
+                note: "Pour slowly in the center, spiraling outward while avoiding paper walls.",
+                nameLocalizationKey: "recipe.chemex.s2.name",
+                noteLocalizationKey: "recipe.chemex.s2.note"
             ),
             PourStage(
                 name: "Second Main Pour",
                 kind: .pour,
                 waterFraction: 0.30,
                 durationSeconds: 55,
-                note: "Keep water level roughly 2 cm below the rim."
+                note: "Keep water level roughly 2 cm below the rim.",
+                nameLocalizationKey: "recipe.chemex.s3.name",
+                noteLocalizationKey: "recipe.chemex.s3.note"
             ),
             PourStage(
                 name: "Final Top-Up",
                 kind: .pour,
                 waterFraction: 0.20,
                 durationSeconds: 40,
-                note: "Pour gently in the center to reach final target weight."
+                note: "Pour gently in the center to reach final target weight.",
+                nameLocalizationKey: "recipe.chemex.s4.name",
+                noteLocalizationKey: "recipe.chemex.s4.note"
             ),
             PourStage(
                 name: "Drawdown",
                 kind: .drawdown,
                 waterFraction: 0.0,
                 durationSeconds: 60,
-                note: "Remove filter once dripping slows to isolated drops."
+                note: "Remove filter once dripping slows to isolated drops.",
+                nameLocalizationKey: "recipe.chemex.s5.name",
+                noteLocalizationKey: "recipe.chemex.s5.note"
             ),
         ],
-        isBuiltIn: true
+        isBuiltIn: true,
+        nameLocalizationKey: "recipe.chemex.name",
+        notesLocalizationKey: "recipe.chemex.notes"
     )
 
     /// Kalita Wave 185 recipe (22g : 360g, 1:16.4).
@@ -191,37 +229,49 @@ public enum BuiltInRecipes {
                 kind: .bloom,
                 waterFraction: 0.14,
                 durationSeconds: 40,
-                note: "Evenly saturate the flat coffee bed."
+                note: "Evenly saturate the flat coffee bed.",
+                nameLocalizationKey: "recipe.kalita.s1.name",
+                noteLocalizationKey: "recipe.kalita.s1.note"
             ),
             PourStage(
                 name: "Pulse 1",
                 kind: .pour,
                 waterFraction: 0.28,
                 durationSeconds: 35,
-                note: "Pour steadily in small circles near the center."
+                note: "Pour steadily in small circles near the center.",
+                nameLocalizationKey: "recipe.kalita.s2.name",
+                noteLocalizationKey: "recipe.kalita.s2.note"
             ),
             PourStage(
                 name: "Pulse 2",
                 kind: .pour,
                 waterFraction: 0.28,
                 durationSeconds: 35,
-                note: "Keep the water level consistent without overflowing the waves."
+                note: "Keep the water level consistent without overflowing the waves.",
+                nameLocalizationKey: "recipe.kalita.s3.name",
+                noteLocalizationKey: "recipe.kalita.s3.note"
             ),
             PourStage(
                 name: "Final Pulse",
                 kind: .pour,
                 waterFraction: 0.30,
                 durationSeconds: 35,
-                note: "Hit target weight with a slow, centered finish."
+                note: "Hit target weight with a slow, centered finish.",
+                nameLocalizationKey: "recipe.kalita.s4.name",
+                noteLocalizationKey: "recipe.kalita.s4.note"
             ),
             PourStage(
                 name: "Drawdown",
                 kind: .drawdown,
                 waterFraction: 0.0,
                 durationSeconds: 50,
-                note: "Let the flat bed drain evenly."
+                note: "Let the flat bed drain evenly.",
+                nameLocalizationKey: "recipe.kalita.s5.name",
+                noteLocalizationKey: "recipe.kalita.s5.note"
             ),
         ],
-        isBuiltIn: true
+        isBuiltIn: true,
+        nameLocalizationKey: "recipe.kalita.name",
+        notesLocalizationKey: "recipe.kalita.notes"
     )
 }

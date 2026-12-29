@@ -5,6 +5,7 @@ struct RecipeEditorView: View {
     let onSave: (BrewRecipe) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     @State private var name: String
     @State private var method: BrewMethod
@@ -56,10 +57,10 @@ struct RecipeEditorView: View {
             _grindSize = State(initialValue: "Medium-Fine")
             _notes = State(initialValue: "")
             _stages = State(initialValue: [
-                EditableStage(id: UUID(), name: "Bloom", kind: .bloom, percent: 20, durationSeconds: 45, note: "Wet grounds evenly and swirl."),
-                EditableStage(id: UUID(), name: "First Pour", kind: .pour, percent: 40, durationSeconds: 45, note: "Steady spiral pour."),
-                EditableStage(id: UUID(), name: "Final Pour", kind: .pour, percent: 40, durationSeconds: 45, note: "Finish at target weight."),
-                EditableStage(id: UUID(), name: "Drawdown", kind: .drawdown, percent: 0, durationSeconds: 45, note: "Let drain cleanly."),
+                EditableStage(id: UUID(), name: "Bloom", kind: .bloom, percent: 20, durationSeconds: 45, note: ""),
+                EditableStage(id: UUID(), name: "Pour 1", kind: .pour, percent: 40, durationSeconds: 45, note: ""),
+                EditableStage(id: UUID(), name: "Final Pour", kind: .pour, percent: 40, durationSeconds: 45, note: ""),
+                EditableStage(id: UUID(), name: "Drawdown", kind: .drawdown, percent: 0, durationSeconds: 45, note: ""),
             ])
         }
     }
@@ -67,7 +68,9 @@ struct RecipeEditorView: View {
     private var previewRecipe: BrewRecipe {
         BrewRecipe(
             id: existingRecipe?.id ?? UUID(),
-            name: name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Custom Recipe" : name,
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? L10n.text("method.custom", locale: locale)
+                : name,
             author: "Custom",
             method: method,
             defaultDoseGrams: doseGrams,
@@ -78,7 +81,7 @@ struct RecipeEditorView: View {
             stages: stages.map {
                 PourStage(
                     id: $0.id,
-                    name: $0.name.isEmpty ? $0.kind.rawValue : $0.name,
+                    name: $0.name.isEmpty ? $0.kind.localizedName(in: locale) : $0.name,
                     kind: $0.kind,
                     waterFraction: $0.kind.addsWater ? max(0, $0.percent) / 100.0 : 0,
                     durationSeconds: TimeInterval(max(5, $0.durationSeconds)),
@@ -95,41 +98,47 @@ struct RecipeEditorView: View {
 
         NavigationStack {
             Form {
-                Section("Details") {
-                    TextField("Recipe Name", text: $name)
-                    Picker("Brewer", selection: $method) {
+                Section(L10n.text("editor.section.details", locale: locale)) {
+                    TextField(L10n.text("editor.recipeName", locale: locale), text: $name)
+                    Picker(L10n.text("editor.brewer", locale: locale), selection: $method) {
                         ForEach(BrewMethod.allCases) { item in
-                            Text(item.rawValue).tag(item)
+                            Text(item.localizedName(in: locale)).tag(item)
                         }
                     }
-                    TextField("Grind Size", text: $grindSize)
-                    Stepper("Water Temp: \(waterTemp)°C", value: $waterTemp, in: 80...100)
-                }
-
-                Section("Default Dose & Ratio (Target: \(totalWater) g)") {
+                    TextField(L10n.text("editor.grindSize", locale: locale), text: $grindSize)
                     Stepper(
-                        "Coffee Dose: \(String(format: "%.1f", doseGrams)) g",
+                        L10n.format("editor.waterTempFormat", locale: locale, waterTemp),
+                        value: $waterTemp,
+                        in: 80...100
+                    )
+                }
+                .listRowBackground(BrewTheme.cardSurface)
+
+                Section(L10n.format("editor.section.doseRatioFormat", locale: locale, totalWater)) {
+                    Stepper(
+                        L10n.format("editor.coffeeDoseFormat", locale: locale, String(format: "%.1f", doseGrams)),
                         value: $doseGrams,
                         in: RatioCalculator.minDoseGrams...RatioCalculator.maxDoseGrams,
                         step: 0.5
                     )
                     Stepper(
-                        "Ratio: 1:\(String(format: "%.1f", ratio))",
+                        L10n.format("editor.ratioFormat", locale: locale, String(format: "%.1f", ratio)),
                         value: $ratio,
                         in: RatioCalculator.minRatio...RatioCalculator.maxRatio,
                         step: 0.5
                     )
                 }
+                .listRowBackground(BrewTheme.cardSurface)
 
                 Section {
                     ForEach($stages) { $stage in
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                TextField("Stage Name", text: $stage.name)
+                                TextField(L10n.text("editor.stageName", locale: locale), text: $stage.name)
                                     .font(.headline)
-                                Picker("Type", selection: $stage.kind) {
+                                Picker("", selection: $stage.kind) {
                                     ForEach(PourStageKind.allCases) { kind in
-                                        Text(kind.rawValue).tag(kind)
+                                        Text(kind.localizedName(in: locale)).tag(kind)
                                     }
                                 }
                                 .labelsHidden()
@@ -137,21 +146,31 @@ struct RecipeEditorView: View {
 
                             HStack {
                                 if stage.kind.addsWater {
-                                    Stepper("Share: \(Int(stage.percent))%", value: $stage.percent, in: 5...100, step: 5)
-                                        .font(.caption)
+                                    Stepper(
+                                        L10n.format("editor.shareFormat", locale: locale, Int(stage.percent)),
+                                        value: $stage.percent,
+                                        in: 5...100,
+                                        step: 5
+                                    )
+                                    .font(.caption)
                                 } else {
-                                    Text("No water added")
+                                    Text(L10n.text("editor.noWaterAdded", locale: locale))
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(BrewTheme.secondaryText)
                                 }
                             }
 
-                            Stepper("Duration: \(stage.durationSeconds)s", value: $stage.durationSeconds, in: 5...180, step: 5)
-                                .font(.caption)
+                            Stepper(
+                                L10n.format("editor.durationFormat", locale: locale, stage.durationSeconds),
+                                value: $stage.durationSeconds,
+                                in: 5...180,
+                                step: 5
+                            )
+                            .font(.caption)
 
-                            TextField("Coaching cue (optional)", text: $stage.note)
+                            TextField(L10n.text("editor.coachingCuePlaceholder", locale: locale), text: $stage.note)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(BrewTheme.secondaryText)
                         }
                         .padding(.vertical, 4)
                     }
@@ -165,7 +184,7 @@ struct RecipeEditorView: View {
                         stages.append(
                             EditableStage(
                                 id: UUID(),
-                                name: "Pour \(stages.count + 1)",
+                                name: "\(L10n.text("stageKind.pour", locale: locale)) \(stages.count + 1)",
                                 kind: .pour,
                                 percent: 25,
                                 durationSeconds: 30,
@@ -173,46 +192,56 @@ struct RecipeEditorView: View {
                             )
                         )
                     } label: {
-                        Label("Add Pour Stage", systemImage: "plus.circle")
+                        Label(L10n.text("editor.addStage", locale: locale), systemImage: "plus.circle")
                     }
                 } header: {
-                    Text("Pour Stages")
+                    Text(L10n.text("editor.section.stages", locale: locale))
                 } footer: {
-                    Text("Stage water shares are automatically normalized so they always sum cleanly to \(totalWater) g.")
+                    Text(L10n.format("editor.stagesFooterFormat", locale: locale, totalWater))
                 }
+                .listRowBackground(BrewTheme.cardSurface)
 
-                Section("Scaled Target Preview") {
+                Section(L10n.text("editor.section.preview", locale: locale)) {
                     ForEach(previewStages) { scaled in
                         HStack {
-                            Text(scaled.stage.name)
+                            Text(scaled.stage.displayName(in: locale))
                                 .font(.subheadline)
+                                .foregroundStyle(BrewTheme.primaryText)
                             Spacer()
                             if scaled.stage.kind.addsWater {
                                 Text("\(Int(scaled.cumulativeTargetGrams.rounded())) g (+\(Int(scaled.stageWaterGrams.rounded())) g)")
                                     .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BrewTheme.secondaryText)
                             } else {
                                 Text(BrewCoordinator.formatTime(scaled.endTimeSeconds))
                                     .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BrewTheme.secondaryText)
                             }
                         }
                     }
                 }
+                .listRowBackground(BrewTheme.cardSurface)
 
-                Section("Notes") {
-                    TextField("Brewing tips or bean notes", text: $notes, axis: .vertical)
+                Section(L10n.text("editor.section.notes", locale: locale)) {
+                    TextField(L10n.text("editor.notesPlaceholder", locale: locale), text: $notes, axis: .vertical)
                         .lineLimit(2...4)
                 }
+                .listRowBackground(BrewTheme.cardSurface)
             }
-            .navigationTitle(existingRecipe == nil ? "New Recipe" : "Edit Recipe")
+            .scrollContentBackground(.hidden)
+            .background(BrewTheme.canvasBackground)
+            .navigationTitle(
+                existingRecipe == nil
+                    ? L10n.text("nav.newRecipe", locale: locale)
+                    : L10n.text("nav.editRecipe", locale: locale)
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(L10n.text("common.cancel", locale: locale)) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button(L10n.text("common.save", locale: locale)) {
                         onSave(previewRecipe)
                         dismiss()
                     }

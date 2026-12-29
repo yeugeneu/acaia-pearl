@@ -4,6 +4,7 @@ import SwiftUI
 struct ScaleConnectionSheet: View {
     @Bindable var scaleService: ScaleService
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -14,11 +15,13 @@ struct ScaleConnectionSheet: View {
                     Section {
                         HStack(alignment: .top, spacing: 10) {
                             Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(BrewTheme.honeyWarning)
                             Text(error)
                                 .font(.subheadline)
+                                .foregroundStyle(BrewTheme.primaryText)
                         }
                     }
+                    .listRowBackground(BrewTheme.cardSurface)
                 }
 
                 if scaleService.isConnected {
@@ -27,11 +30,13 @@ struct ScaleConnectionSheet: View {
 
                 scanSection
             }
-            .navigationTitle("Acaia Scale")
+            .scrollContentBackground(.hidden)
+            .background(BrewTheme.canvasBackground)
+            .navigationTitle(L10n.text("nav.scale", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(L10n.text("common.done", locale: locale)) { dismiss() }
                 }
             }
             .onAppear {
@@ -49,7 +54,7 @@ struct ScaleConnectionSheet: View {
 
     private var modeSection: some View {
         Section {
-            Picker("Connection Mode", selection: Binding(
+            Picker(L10n.text("scale.section.transport", locale: locale), selection: Binding(
                 get: { scaleService.transportMode },
                 set: { newMode in
                     Task {
@@ -59,40 +64,42 @@ struct ScaleConnectionSheet: View {
                 }
             )) {
                 ForEach(ScaleTransportMode.allCases) { mode in
-                    Text(mode.rawValue).tag(mode)
+                    Text(mode.localizedName(in: locale)).tag(mode)
                 }
             }
             .pickerStyle(.segmented)
         } header: {
-            Text("Transport")
+            Text(L10n.text("scale.section.transport", locale: locale))
         } footer: {
             if scaleService.transportMode == .simulated {
-                Text("Uses AcaiaSDK's built-in simulated scale so you can test scanning, weight streaming, tare, and guided brews in Xcode Simulator without hardware.")
+                Text(L10n.text("scale.footer.simulated", locale: locale))
             } else {
-                Text("Scans via Core Bluetooth for Acaia Pearl, Pearl S, Lunar, Pyxis, Onyx, Cinco, Cosmo, and Umbra scales.")
+                Text(L10n.text("scale.footer.bluetooth", locale: locale))
             }
         }
+        .listRowBackground(BrewTheme.cardSurface)
     }
 
     private var connectedScaleSection: some View {
-        Section("Connected") {
+        Section(L10n.text("scale.section.connected", locale: locale)) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(scaleService.connectedScaleName ?? "Acaia Scale")
+                    Text(scaleService.connectedScaleName ?? L10n.text("nav.scale", locale: locale))
                         .font(.headline)
+                        .foregroundStyle(BrewTheme.primaryText)
                     HStack(spacing: 12) {
                         Text("\(scaleService.formattedWeightGrams) g")
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                         if let battery = scaleService.batteryPercent {
                             Label("\(battery)%", systemImage: "battery.75percent")
                                 .font(.subheadline.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(BrewTheme.secondaryText)
                         }
                     }
                 }
                 Spacer()
-                Button("Disconnect", role: .destructive) {
+                Button(L10n.text("scale.disconnect", locale: locale), role: .destructive) {
                     Task { await scaleService.disconnect() }
                 }
                 .buttonStyle(.bordered)
@@ -100,18 +107,18 @@ struct ScaleConnectionSheet: View {
             }
 
             HStack(spacing: 10) {
-                Button("Tare") {
+                Button(L10n.text("brew.tare", locale: locale)) {
                     Task { await scaleService.tare() }
                 }
                 .buttonStyle(.bordered)
 
                 if scaleService.hasScaleTimer {
-                    Button("Start Timer") {
+                    Button(L10n.text("scale.startTimer", locale: locale)) {
                         Task { await scaleService.resetAndStartTimer() }
                     }
                     .buttonStyle(.bordered)
 
-                    Button("Stop") {
+                    Button(L10n.text("scale.stop", locale: locale)) {
                         Task { await scaleService.stopTimer() }
                     }
                     .buttonStyle(.bordered)
@@ -119,6 +126,7 @@ struct ScaleConnectionSheet: View {
             }
             .controlSize(.small)
         }
+        .listRowBackground(BrewTheme.cardSurface)
     }
 
     private var scanSection: some View {
@@ -127,11 +135,12 @@ struct ScaleConnectionSheet: View {
                 HStack(spacing: 10) {
                     if scaleService.isScanning {
                         ProgressView()
-                        Text("Searching for Acaia scales…")
-                            .foregroundStyle(.secondary)
+                            .tint(BrewTheme.accent)
+                        Text(L10n.text("scale.searching", locale: locale))
+                            .foregroundStyle(BrewTheme.secondaryText)
                     } else {
-                        Text("No scales found yet. Wake your Acaia Pearl and tap Scan.")
-                            .foregroundStyle(.secondary)
+                        Text(L10n.text("scale.noneFound", locale: locale))
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
                 }
                 .padding(.vertical, 6)
@@ -149,21 +158,26 @@ struct ScaleConnectionSheet: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(discovered.name)
                                     .font(.headline)
-                                    .foregroundStyle(.primary)
-                                Text(discovered.hasTimer ? "Supports weight, tare & timer" : "Supports weight & tare")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BrewTheme.primaryText)
+                                Text(
+                                    discovered.hasTimer
+                                        ? L10n.text("scale.supportsTimer", locale: locale)
+                                        : L10n.text("scale.supportsWeightOnly", locale: locale)
+                                )
+                                .font(.caption)
+                                .foregroundStyle(BrewTheme.secondaryText)
                             }
                             Spacer()
                             if scaleService.connectingScaleID == discovered.id {
                                 ProgressView()
+                                    .tint(BrewTheme.accent)
                             } else if scaleService.connectedScaleID == discovered.id {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(.green)
+                                    .foregroundStyle(BrewTheme.sage)
                             } else if let rssi = discovered.rssi {
                                 Text("\(rssi) dBm")
                                     .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BrewTheme.secondaryText)
                             }
                         }
                     }
@@ -172,9 +186,9 @@ struct ScaleConnectionSheet: View {
             }
         } header: {
             HStack {
-                Text("Nearby Scales")
+                Text(L10n.text("scale.section.nearby", locale: locale))
                 Spacer()
-                Button(scaleService.isScanning ? "Stop" : "Scan") {
+                Button(scaleService.isScanning ? L10n.text("scale.stop", locale: locale) : L10n.text("scale.scan", locale: locale)) {
                     if scaleService.isScanning {
                         scaleService.stopScan()
                     } else {
@@ -184,5 +198,6 @@ struct ScaleConnectionSheet: View {
                 .font(.caption.weight(.semibold))
             }
         }
+        .listRowBackground(BrewTheme.cardSurface)
     }
 }

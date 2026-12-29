@@ -6,65 +6,84 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        let activeLocale = settings.appLanguage.locale
+
         NavigationStack {
             Form {
+                Section(L10n.text("settings.section.language", locale: activeLocale)) {
+                    Picker(L10n.text("settings.languagePicker", locale: activeLocale), selection: $settings.appLanguage) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(language.displayName(in: activeLocale)).tag(language)
+                        }
+                    }
+                }
+                .listRowBackground(BrewTheme.cardSurface)
+
                 Section {
-                    Toggle("Auto-Tare & Auto-Start on First Pour", isOn: $settings.autoStartEnabled)
+                    Toggle(L10n.text("brew.autoStartToggle", locale: activeLocale), isOn: $settings.autoStartEnabled)
 
                     if settings.autoStartEnabled {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text("Pour Detection Threshold")
+                                Text(L10n.text("settings.pourThreshold", locale: activeLocale))
                                 Spacer()
                                 Text("\(String(format: "%.1f", settings.autoStartThresholdGrams)) g")
                                     .monospacedDigit()
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(BrewTheme.secondaryText)
                             }
                             Slider(
                                 value: $settings.autoStartThresholdGrams,
                                 in: 0.5...5.0,
                                 step: 0.5
                             )
+                            .tint(BrewTheme.accent)
                         }
                     }
 
-                    Toggle("Sync Acaia Hardware Timer", isOn: $settings.syncScaleTimer)
+                    Toggle(L10n.text("settings.syncScaleTimer", locale: activeLocale), isOn: $settings.syncScaleTimer)
                 } header: {
-                    Text("Brew Automation")
+                    Text(L10n.text("settings.section.automation", locale: activeLocale))
                 } footer: {
-                    Text("When armed, the app sends Tare + Timer Reset to your Acaia scale and starts brewing as soon as water weight rises above the threshold.")
+                    Text(L10n.text("settings.automationFooter", locale: activeLocale))
                 }
+                .listRowBackground(BrewTheme.cardSurface)
 
-                Section("Feedback & Display") {
-                    Toggle("Haptic Pour Cues", isOn: $settings.hapticsEnabled)
-                    Toggle("Keep Screen Awake While Brewing", isOn: $settings.keepScreenAwakeWhileBrewing)
+                Section(L10n.text("settings.section.feedback", locale: activeLocale)) {
+                    Toggle(L10n.text("settings.haptics", locale: activeLocale), isOn: $settings.hapticsEnabled)
+                    Toggle(L10n.text("settings.keepAwake", locale: activeLocale), isOn: $settings.keepScreenAwakeWhileBrewing)
                 }
+                .listRowBackground(BrewTheme.cardSurface)
 
-                Section("About & Open-Source Licenses") {
+                Section(L10n.text("settings.section.about", locale: activeLocale)) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Acaia Pearl Brew")
                             .font(.headline)
-                        Text("Built with the official unified AcaiaSDK for Core Bluetooth connectivity with Acaia Pearl, Pearl S, Lunar, Pyxis, and Onyx scales.")
+                            .foregroundStyle(BrewTheme.primaryText)
+                        Text(L10n.text("settings.aboutDescription", locale: activeLocale))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
                     .padding(.vertical, 2)
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Third-Party Notice")
+                        Text(L10n.text("settings.thirdPartyNotice", locale: activeLocale))
                             .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(BrewTheme.primaryText)
                         Text("Acaia SDK — Copyright 2026 Acaia Corp. Licensed under the Apache License, Version 2.0.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
                     .padding(.vertical, 2)
                 }
+                .listRowBackground(BrewTheme.cardSurface)
             }
-            .navigationTitle("Settings")
+            .scrollContentBackground(.hidden)
+            .background(BrewTheme.canvasBackground)
+            .navigationTitle(L10n.text("nav.settings", locale: activeLocale))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
+                    Button(L10n.text("common.done", locale: activeLocale)) {
                         onSettingsChanged()
                         dismiss()
                     }

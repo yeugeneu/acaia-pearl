@@ -16,6 +16,13 @@ public enum ScaleTransportMode: String, CaseIterable, Identifiable, Sendable {
         return .bluetooth
         #endif
     }
+
+    public func localizedName(in locale: Locale) -> String {
+        switch self {
+        case .bluetooth: return L10n.text("transport.bluetooth", locale: locale)
+        case .simulated: return L10n.text("transport.simulated", locale: locale)
+        }
+    }
 }
 
 /// Manages scanning, connecting, telemetry streams, and commands for an Acaia scale using `AcaiaSDK`.

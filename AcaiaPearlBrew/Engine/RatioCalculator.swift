@@ -13,6 +13,10 @@ public struct RatioPreset: Identifiable, Equatable, Sendable {
         RatioPreset(id: "classic", label: "1:16.7", ratio: 16.7, description: "Golden cup"),
         RatioPreset(id: "light", label: "1:17.5", ratio: 17.5, description: "Tea-like & bright"),
     ]
+
+    public func localizedDescription(in locale: Locale) -> String {
+        L10n.text("preset.\(id)", locale: locale)
+    }
 }
 
 /// Bidirectional coffee-to-water ratio calculator that auto-scales recipe pour stages.

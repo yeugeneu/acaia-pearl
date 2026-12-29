@@ -10,6 +10,12 @@ public final class AppSettings {
     private static let hapticsKey = "acaia_pearl_haptics_v1"
     private static let keepAwakeKey = "acaia_pearl_keep_awake_v1"
     private static let syncScaleTimerKey = "acaia_pearl_sync_timer_v1"
+    private static let appLanguageKey = "acaia_pearl_app_language_v1"
+
+    /// Display language override (Follow System, English, or Traditional Chinese).
+    public var appLanguage: AppLanguage {
+        didSet { defaults.set(appLanguage.rawValue, forKey: Self.appLanguageKey) }
+    }
 
     /// When enabled, starting a guided brew sends tare + timer reset and waits for first pour.
     public var autoStartEnabled: Bool {
@@ -40,6 +46,12 @@ public final class AppSettings {
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        if let savedLang = defaults.string(forKey: Self.appLanguageKey),
+           let parsed = AppLanguage(rawValue: savedLang) {
+            self.appLanguage = parsed
+        } else {
+            self.appLanguage = .system
+        }
         self.autoStartEnabled = defaults.object(forKey: Self.autoStartKey) as? Bool ?? true
         let savedThreshold = defaults.double(forKey: Self.thresholdKey)
         self.autoStartThresholdGrams = savedThreshold >= 0.5 ? savedThreshold : 1.5

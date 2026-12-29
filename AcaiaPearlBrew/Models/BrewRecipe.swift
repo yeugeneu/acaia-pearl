@@ -29,6 +29,16 @@ public enum BrewMethod: String, CaseIterable, Codable, Identifiable, Sendable {
         case .custom: return "Medium"
         }
     }
+
+    public func localizedName(in locale: Locale) -> String {
+        switch self {
+        case .v60: return L10n.text("method.v60", locale: locale)
+        case .chemex: return L10n.text("method.chemex", locale: locale)
+        case .kalitaWave: return L10n.text("method.kalitaWave", locale: locale)
+        case .origami: return L10n.text("method.origami", locale: locale)
+        case .custom: return L10n.text("method.custom", locale: locale)
+        }
+    }
 }
 
 /// The kind of action performed during a recipe stage.
@@ -56,6 +66,15 @@ public enum PourStageKind: String, CaseIterable, Codable, Identifiable, Sendable
         case .swirl, .drawdown: return false
         }
     }
+
+    public func localizedName(in locale: Locale) -> String {
+        switch self {
+        case .bloom: return L10n.text("stageKind.bloom", locale: locale)
+        case .pour: return L10n.text("stageKind.pour", locale: locale)
+        case .swirl: return L10n.text("stageKind.swirl", locale: locale)
+        case .drawdown: return L10n.text("stageKind.drawdown", locale: locale)
+        }
+    }
 }
 
 /// A single step inside a pour-over recipe.
@@ -72,6 +91,10 @@ public struct PourStage: Identifiable, Codable, Equatable, Hashable, Sendable {
     public var durationSeconds: TimeInterval
     /// Guidance note shown to the barista during this stage.
     public var note: String
+    /// Optional localization key for built-in stage names.
+    public var nameLocalizationKey: String?
+    /// Optional localization key for built-in stage coaching notes.
+    public var noteLocalizationKey: String?
 
     public init(
         id: UUID = UUID(),
@@ -79,7 +102,9 @@ public struct PourStage: Identifiable, Codable, Equatable, Hashable, Sendable {
         kind: PourStageKind,
         waterFraction: Double,
         durationSeconds: TimeInterval,
-        note: String = ""
+        note: String = "",
+        nameLocalizationKey: String? = nil,
+        noteLocalizationKey: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -87,6 +112,22 @@ public struct PourStage: Identifiable, Codable, Equatable, Hashable, Sendable {
         self.waterFraction = max(0, waterFraction)
         self.durationSeconds = max(1, durationSeconds)
         self.note = note
+        self.nameLocalizationKey = nameLocalizationKey
+        self.noteLocalizationKey = noteLocalizationKey
+    }
+
+    public func displayName(in locale: Locale) -> String {
+        if let key = nameLocalizationKey {
+            return L10n.text(key, locale: locale)
+        }
+        return name
+    }
+
+    public func displayNote(in locale: Locale) -> String {
+        if let key = noteLocalizationKey {
+            return L10n.text(key, locale: locale)
+        }
+        return note
     }
 }
 
@@ -104,6 +145,10 @@ public struct BrewRecipe: Identifiable, Codable, Equatable, Hashable, Sendable {
     public var notes: String
     public var stages: [PourStage]
     public var isBuiltIn: Bool
+    /// Optional localization key for built-in recipe names.
+    public var nameLocalizationKey: String?
+    /// Optional localization key for built-in recipe notes.
+    public var notesLocalizationKey: String?
 
     public init(
         id: UUID = UUID(),
@@ -116,7 +161,9 @@ public struct BrewRecipe: Identifiable, Codable, Equatable, Hashable, Sendable {
         grindSizeDescription: String = "",
         notes: String = "",
         stages: [PourStage],
-        isBuiltIn: Bool = false
+        isBuiltIn: Bool = false,
+        nameLocalizationKey: String? = nil,
+        notesLocalizationKey: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -129,6 +176,22 @@ public struct BrewRecipe: Identifiable, Codable, Equatable, Hashable, Sendable {
         self.notes = notes
         self.stages = stages
         self.isBuiltIn = isBuiltIn
+        self.nameLocalizationKey = nameLocalizationKey
+        self.notesLocalizationKey = notesLocalizationKey
+    }
+
+    public func displayName(in locale: Locale) -> String {
+        if let key = nameLocalizationKey {
+            return L10n.text(key, locale: locale)
+        }
+        return name
+    }
+
+    public func displayNotes(in locale: Locale) -> String {
+        if let key = notesLocalizationKey {
+            return L10n.text(key, locale: locale)
+        }
+        return notes
     }
 
     /// Total brew duration across all stages, in seconds.

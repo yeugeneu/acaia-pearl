@@ -1,0 +1,1116 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "language.system" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Follow System" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "跟隨系統" } }
+      }
+    },
+    "tab.brew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮" } }
+      }
+    },
+    "tab.recipes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recipes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮配方" } }
+      }
+    },
+    "tab.calculator" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Calculator" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "粉水比" } }
+      }
+    },
+    "nav.pourOver" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour Over" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "手沖咖啡" } }
+      }
+    },
+    "nav.recipes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recipes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮配方" } }
+      }
+    },
+    "nav.calculator" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ratio Calculator" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "粉水比計算" } }
+      }
+    },
+    "nav.scale" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Acaia Scale" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Acaia 電子秤" } }
+      }
+    },
+    "nav.settings" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "設定" } }
+      }
+    },
+    "nav.newRecipe" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New Recipe" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "新增配方" } }
+      }
+    },
+    "nav.editRecipe" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit Recipe" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "編輯配方" } }
+      }
+    },
+    "common.done" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Done" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "完成" } }
+      }
+    },
+    "common.cancel" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "取消" } }
+      }
+    },
+    "common.save" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "儲存" } }
+      }
+    },
+    "brew.connectScale" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connect Scale" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "連接電子秤" } }
+      }
+    },
+    "brew.simulatedScale" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Simulated Scale" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "模擬電子秤" } }
+      }
+    },
+    "brew.acaiaConnected" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Acaia Connected" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Acaia 已連線" } }
+      }
+    },
+    "brew.noScaleConnected" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No scale connected" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "尚未連接電子秤" } }
+      }
+    },
+    "brew.connect" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connect" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "連線" } }
+      }
+    },
+    "brew.simulate" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Simulate" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "模擬" } }
+      }
+    },
+    "brew.ounceWarning" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scale is reporting ounces — readings are automatically converted to grams." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "電子秤目前為盎司單位，已自動換算為公克顯示。" } }
+      }
+    },
+    "brew.recipeSummaryFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@g coffee  •  %ldg water  •  1:%@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "咖啡粉 %@g  •  水量 %ldg  •  1:%@" } }
+      }
+    },
+    "brew.scaleAction" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scale" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "調整比例" } }
+      }
+    },
+    "brew.metric.weight" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "WEIGHT" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "重量" } }
+      }
+    },
+    "brew.metric.target" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "TARGET" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "目標" } }
+      }
+    },
+    "brew.metric.timer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "TIMER" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "計時" } }
+      }
+    },
+    "brew.metric.flowRate" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "FLOW RATE" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "流速" } }
+      }
+    },
+    "brew.metric.stage" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "STAGE" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "階段" } }
+      }
+    },
+    "brew.listeningForPour" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Listening for pour on scale…" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "等待注水開始…" } }
+      }
+    },
+    "brew.startNow" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start Now" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "立即開始" } }
+      }
+    },
+    "brew.pourTimeline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour Timeline" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水流程" } }
+      }
+    },
+    "brew.totalTimeFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "總時間 %@" } }
+      }
+    },
+    "brew.autoStartToggle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Auto-Tare & Auto-Start on First Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水自動歸零並開始計時" } }
+      }
+    },
+    "brew.tare" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tare" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "歸零" } }
+      }
+    },
+    "brew.armBrew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Arm Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "準備自動開始" } }
+      }
+    },
+    "brew.startBrew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "開始沖煮" } }
+      }
+    },
+    "brew.pause" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pause" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "暫停" } }
+      }
+    },
+    "brew.resume" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Resume" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "繼續" } }
+      }
+    },
+    "brew.finishBrew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Finish Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "結束沖煮" } }
+      }
+    },
+    "brew.resetBrew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reset Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "重設沖煮" } }
+      }
+    },
+    "brew.newBrew" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "重新沖煮" } }
+      }
+    },
+    "guidance.ready.headline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ready to Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "準備就緒" } }
+      }
+    },
+    "guidance.ready.detail" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Place dripper & ground coffee on your Acaia Pearl, then tap Arm Brew." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "將濾杯與咖啡粉放上 Acaia Pearl，再點擊「準備自動開始」。" } }
+      }
+    },
+    "guidance.waiting.headline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Auto-Tared — Start Pouring" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "已自動歸零 — 請開始注水" } }
+      }
+    },
+    "guidance.waiting.detailFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Timer starts automatically once %@ g of water hits the bed." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水超過 %@ g 時將自動開始計時。" } }
+      }
+    },
+    "guidance.pour.headlineFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ — Pour to %ld g" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "%@ — 注水至 %ld g" } }
+      }
+    },
+    "guidance.pour.detailFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%ld g remaining in this stage." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "此階段還需注水 %ld g。" } }
+      }
+    },
+    "guidance.slowDown.headlineFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Slow Down — Almost at %ld g" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "放慢流速 — 即將達到 %ld g" } }
+      }
+    },
+    "guidance.slowDown.detailFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Only %@ g left for %@." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "%2$@ 僅剩 %1$@ g。" } }
+      }
+    },
+    "guidance.hold.headlineFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ Target Reached" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "%@ 已達目標重量" } }
+      }
+    },
+    "guidance.hold.nextFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next: %@ in %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "下一階段：%@（還有 %@）" } }
+      }
+    },
+    "guidance.hold.waitFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hold for %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "靜待 %@" } }
+      }
+    },
+    "guidance.drawdown.headline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Drawdown" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾滴濾" } }
+      }
+    },
+    "guidance.drawdown.detailFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Let coffee drain cleanly — %@ remaining." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "靜待咖啡液自然滴濾完成，剩餘 %@。" } }
+      }
+    },
+    "guidance.paused.headline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew Paused" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "已暫停沖煮" } }
+      }
+    },
+    "guidance.paused.detail" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap Resume when ready, or Reset to start fresh." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "準備好時點擊「繼續」，或重設開始新一輪沖煮。" } }
+      }
+    },
+    "guidance.finished.headline" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew Complete" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮完成" } }
+      }
+    },
+    "guidance.finished.detailFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ g in %@. Enjoy!" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "總重 %@ g，耗時 %@。請慢用！" } }
+      }
+    },
+    "method.v60" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "V60" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "V60 錐形濾杯" } }
+      }
+    },
+    "method.chemex" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chemex" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Chemex 濾壺" } }
+      }
+    },
+    "method.kalitaWave" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Kalita Wave" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Kalita 蛋糕濾杯" } }
+      }
+    },
+    "method.origami" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Origami" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Origami 摺紙濾杯" } }
+      }
+    },
+    "method.custom" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Custom" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "自訂濾杯" } }
+      }
+    },
+    "stageKind.bloom" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bloom" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "悶蒸" } }
+      }
+    },
+    "stageKind.pour" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水" } }
+      }
+    },
+    "stageKind.swirl" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Swirl" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "搖晃粉層" } }
+      }
+    },
+    "stageKind.drawdown" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Drawdown" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾滴濾" } }
+      }
+    },
+    "transport.bluetooth" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bluetooth" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "藍牙連線" } }
+      }
+    },
+    "transport.simulated" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Simulated" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "模擬模式" } }
+      }
+    },
+    "scale.section.transport" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transport" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "連線方式" } }
+      }
+    },
+    "scale.footer.simulated" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uses AcaiaSDK's built-in simulated scale so you can test scanning, weight streaming, tare, and guided brews without hardware." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用 AcaiaSDK 內建模擬電子秤，無需實體硬體即可測試掃描、即時重量、歸零與引導沖煮。" } }
+      }
+    },
+    "scale.footer.bluetooth" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scans via Core Bluetooth for Acaia Pearl, Pearl S, Lunar, Pyxis, Onyx, Cinco, Cosmo, and Umbra scales." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "透過 Core Bluetooth 掃描附近的 Acaia Pearl、Pearl S、Lunar、Pyxis、Onyx、Cinco、Cosmo 與 Umbra 電子秤。" } }
+      }
+    },
+    "scale.section.connected" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connected" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "已連線裝置" } }
+      }
+    },
+    "scale.disconnect" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Disconnect" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "中斷連線" } }
+      }
+    },
+    "scale.startTimer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start Timer" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "開始計時" } }
+      }
+    },
+    "scale.stop" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stop" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "停止" } }
+      }
+    },
+    "scale.scan" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scan" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "掃描" } }
+      }
+    },
+    "scale.section.nearby" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Nearby Scales" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "附近的電子秤" } }
+      }
+    },
+    "scale.searching" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Searching for Acaia scales…" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "正在搜尋 Acaia 電子秤…" } }
+      }
+    },
+    "scale.noneFound" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No scales found yet. Wake your Acaia Pearl and tap Scan." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "尚未找到電子秤。請開啟 Acaia Pearl 後點擊「掃描」。" } }
+      }
+    },
+    "scale.supportsTimer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Supports weight, tare & timer" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "支援重量、歸零與計時器" } }
+      }
+    },
+    "scale.supportsWeightOnly" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Supports weight & tare" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "支援重量與歸零" } }
+      }
+    },
+    "scale.error.connectFirst" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connect an Acaia scale first." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "請先連接 Acaia 電子秤。" } }
+      }
+    },
+    "scale.error.lostFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connection to %@ was lost. Make sure the scale is awake and nearby." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "與 %@ 的連線中斷。請確認電子秤已開機且在附近。" } }
+      }
+    },
+    "recipes.section.custom" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Custom Recipes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "自訂配方" } }
+      }
+    },
+    "recipes.section.curated" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Curated Pour-Over Recipes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "精選手沖配方" } }
+      }
+    },
+    "recipes.activeBadge" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "使用中" } }
+      }
+    },
+    "recipes.brewButton" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "開始沖煮" } }
+      }
+    },
+    "recipes.customizeButton" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Customize" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "複製自訂" } }
+      }
+    },
+    "recipes.editButton" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "編輯" } }
+      }
+    },
+    "editor.section.details" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "基本資訊" } }
+      }
+    },
+    "editor.recipeName" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recipe Name" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "配方名稱" } }
+      }
+    },
+    "editor.brewer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brewer" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "濾杯器具" } }
+      }
+    },
+    "editor.grindSize" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Grind Size" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "研磨粗細" } }
+      }
+    },
+    "editor.waterTempFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Water Temp: %ld°C" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "水溫：%ld°C" } }
+      }
+    },
+    "editor.section.doseRatioFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default Dose & Ratio (Target: %ld g)" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "預設粉量與比例（目標：%ld g）" } }
+      }
+    },
+    "editor.coffeeDoseFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Coffee Dose: %@ g" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "咖啡粉量：%@ g" } }
+      }
+    },
+    "editor.ratioFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ratio: 1:%@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "粉水比：1:%@" } }
+      }
+    },
+    "editor.section.stages" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour Stages" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水階段" } }
+      }
+    },
+    "editor.stageName" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stage Name" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "階段名稱" } }
+      }
+    },
+    "editor.shareFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Share: %ld%%" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "水量佔比：%ld%%" } }
+      }
+    },
+    "editor.noWaterAdded" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No water added" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "此階段不注水" } }
+      }
+    },
+    "editor.durationFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Duration: %lds" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "時長：%ld 秒" } }
+      }
+    },
+    "editor.coachingCuePlaceholder" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Coaching cue (optional)" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水提示（選填）" } }
+      }
+    },
+    "editor.addStage" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add Pour Stage" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "新增注水階段" } }
+      }
+    },
+    "editor.stagesFooterFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stage water shares are automatically normalized so they always sum cleanly to %ld g." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "各階段水量佔比會自動正規化，確保總水量精準等於 %ld g。" } }
+      }
+    },
+    "editor.section.preview" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Scaled Target Preview" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "目標水量預覽" } }
+      }
+    },
+    "editor.section.notes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Notes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "備註" } }
+      }
+    },
+    "editor.notesPlaceholder" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brewing tips or bean notes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮要點或豆子風味紀錄" } }
+      }
+    },
+    "calc.coffee" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "COFFEE" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "咖啡粉" } }
+      }
+    },
+    "calc.ratio" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "RATIO" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "粉水比" } }
+      }
+    },
+    "calc.water" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "WATER" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "總水量" } }
+      }
+    },
+    "calc.coffeeDose" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Coffee Dose" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "咖啡粉量" } }
+      }
+    },
+    "calc.brewRatio" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew Ratio" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "粉水比" } }
+      }
+    },
+    "calc.targetWater" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Target Water" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "快速目標水量" } }
+      }
+    },
+    "calc.ratioPresets" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ratio Presets" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "常用粉水比" } }
+      }
+    },
+    "calc.scaledSteps" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Auto-Scaled Pour Steps" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "自動換算注水步驟" } }
+      }
+    },
+    "calc.pourDeltaFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "pour +%ld g" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注水 +%ld g" } }
+      }
+    },
+    "calc.applyButtonFormat" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew %ld g with %@" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "以 %2$@ 沖煮 %1$ld g" } }
+      }
+    },
+    "preset.strong" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Rich & bold" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "濃郁厚實" } }
+      }
+    },
+    "preset.balanced" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sweet & balanced" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "均衡甜感" } }
+      }
+    },
+    "preset.classic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Golden cup" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "黃金比例" } }
+      }
+    },
+    "preset.light" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tea-like & bright" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "清爽茶感" } }
+      }
+    },
+    "settings.section.language" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Language" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "語言" } }
+      }
+    },
+    "settings.languagePicker" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Display Language" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "顯示語言" } }
+      }
+    },
+    "settings.section.automation" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brew Automation" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮自動化" } }
+      }
+    },
+    "settings.pourThreshold" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour Detection Threshold" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "自動開始注水門檻" } }
+      }
+    },
+    "settings.syncScaleTimer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sync Acaia Hardware Timer" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "同步 Acaia 電子秤計時器" } }
+      }
+    },
+    "settings.automationFooter" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "When armed, the app sends Tare + Timer Reset to your Acaia scale and starts brewing as soon as water weight rises above the threshold." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "點擊「準備自動開始」時，App 會自動歸零並重設電子秤計時器，偵測到注水重量超過門檻即開始引導計時。" } }
+      }
+    },
+    "settings.section.feedback" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Feedback & Display" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "回饋與顯示" } }
+      }
+    },
+    "settings.haptics" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Haptic Pour Cues" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "震動注水提示" } }
+      }
+    },
+    "settings.keepAwake" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep Screen Awake While Brewing" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "沖煮時保持螢幕常亮" } }
+      }
+    },
+    "settings.section.about" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About & Open-Source Licenses" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "關於與開源授權" } }
+      }
+    },
+    "settings.aboutDescription" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Built with the official unified AcaiaSDK for Core Bluetooth connectivity with Acaia Pearl, Pearl S, Lunar, Pyxis, and Onyx scales." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "採用官方統一版 AcaiaSDK，透過 Core Bluetooth 連線 Acaia Pearl、Pearl S、Lunar、Pyxis 與 Onyx 電子秤。" } }
+      }
+    },
+    "settings.thirdPartyNotice" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Third-Party Notice" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第三方授權聲明" } }
+      }
+    },
+    "recipe.hoffmann.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Better 1-Cup V60" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "單人份分段式 V60" } }
+      }
+    },
+    "recipe.hoffmann.notes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Gentle circular pours with short pauses keep slurry temperature high and extraction even." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "溫和畫圓分段注水搭配短暫停頓，維持粉床高溫與均勻萃取。" } }
+      }
+    },
+    "recipe.hoffmann.s1.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bloom & Swirl" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "悶蒸與搖晃" } }
+      }
+    },
+    "recipe.hoffmann.s1.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wet all grounds evenly, give a gentle swirl, and let degas until 0:45." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "均勻浸濕所有咖啡粉後輕輕搖晃濾杯，靜待排氣至 0:45。" } }
+      }
+    },
+    "recipe.hoffmann.s2.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Second Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第二段注水" } }
+      }
+    },
+    "recipe.hoffmann.s2.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour steadily in concentric circles to raise the water level." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "穩定由內向外畫同心圓注水，拉高水位。" } }
+      }
+    },
+    "recipe.hoffmann.s3.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Third Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第三段注水" } }
+      }
+    },
+    "recipe.hoffmann.s3.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep the stream gentle and close to the slurry." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "放低壺嘴貼近液面，以柔和細水柱注水。" } }
+      }
+    },
+    "recipe.hoffmann.s4.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fourth Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第四段注水" } }
+      }
+    },
+    "recipe.hoffmann.s4.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Maintain steady flow around the center and outer edges." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "保持穩定流速，兼顧中心與外圍粉層。" } }
+      }
+    },
+    "recipe.hoffmann.s5.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Final Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "最後一段注水" } }
+      }
+    },
+    "recipe.hoffmann.s5.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reach target brew weight, then give one gentle swirl to flatten the bed." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "達目標水量後輕晃一下濾杯，讓粉床平整。" } }
+      }
+    },
+    "recipe.hoffmann.s6.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Drawdown" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾滴濾" } }
+      }
+    },
+    "recipe.hoffmann.s6.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Allow the coffee bed to drain cleanly." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "等待咖啡液完全滴濾乾淨。" } }
+      }
+    },
+    "recipe.kasuya.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "4:6 Method V60" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "4:6 沖煮法 V60" } }
+      }
+    },
+    "recipe.kasuya.notes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "First 40% tunes sweetness vs. acidity; final 60% tunes strength across three pours." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "前 40% 水量決定酸甜平衡，後 60% 分三次注水調整濃度。" } }
+      }
+    },
+    "recipe.kasuya.s1.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bloom (Balance 1)" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第一段悶蒸（酸甜 1）" } }
+      }
+    },
+    "recipe.kasuya.s1.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour slowly to saturate the coarse bed and wait for drawdown." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "緩慢浸潤粗研磨粉層，待水流乾後再進行下一段。" } }
+      }
+    },
+    "recipe.kasuya.s2.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sweetness Pour (Balance 2)" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "甜感注水（酸甜 2）" } }
+      }
+    },
+    "recipe.kasuya.s2.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Completes the first 40% of water for rounder sweetness." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "補足前 40% 水量，帶出圓潤甜感。" } }
+      }
+    },
+    "recipe.kasuya.s3.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Strength Pour 1" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "濃度注水 1" } }
+      }
+    },
+    "recipe.kasuya.s3.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wait until slurry nears the bed before starting this pour." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "等水位接近粉床表面時開始注水。" } }
+      }
+    },
+    "recipe.kasuya.s4.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Strength Pour 2" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "濃度注水 2" } }
+      }
+    },
+    "recipe.kasuya.s4.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Steady spiral pour from center outward." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "由中心向外穩定螺旋注水。" } }
+      }
+    },
+    "recipe.kasuya.s5.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Final Strength Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "最後濃度注水" } }
+      }
+    },
+    "recipe.kasuya.s5.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Finish at target weight and let drain cleanly." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "注至目標重量後等待自然滴濾完成。" } }
+      }
+    },
+    "recipe.chemex.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Classic Chemex" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "經典 Chemex 雙人份" } }
+      }
+    },
+    "recipe.chemex.notes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thick Chemex filters produce tea-like clarity; rinse the filter thoroughly before dosing." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Chemex 厚濾紙能帶來如茶般清澈的口感，下粉前請先充分潤濕濾紙。" } }
+      }
+    },
+    "recipe.chemex.s1.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bloom" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "悶蒸" } }
+      }
+    },
+    "recipe.chemex.s1.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Saturate grounds thoroughly and let CO2 escape." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "徹底浸濕咖啡粉並等待二氧化碳釋放。" } }
+      }
+    },
+    "recipe.chemex.s2.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "First Main Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第一次主注水" } }
+      }
+    },
+    "recipe.chemex.s2.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour slowly in the center, spiraling outward while avoiding paper walls." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "從中心緩慢向外畫圓，避免水流直接沖刷濾紙邊緣。" } }
+      }
+    },
+    "recipe.chemex.s3.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Second Main Pour" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第二次主注水" } }
+      }
+    },
+    "recipe.chemex.s3.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep water level roughly 2 cm below the rim." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "維持水位在壺口下方約 2 公分處。" } }
+      }
+    },
+    "recipe.chemex.s4.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Final Top-Up" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾補水" } }
+      }
+    },
+    "recipe.chemex.s4.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour gently in the center to reach final target weight." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "於中心柔和注水至最終目標重量。" } }
+      }
+    },
+    "recipe.chemex.s5.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Drawdown" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾滴濾" } }
+      }
+    },
+    "recipe.chemex.s5.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remove filter once dripping slows to isolated drops." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "當水滴變慢成間斷滴落時即可移開濾紙。" } }
+      }
+    },
+    "recipe.kalita.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Kalita Wave 185" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Kalita 蛋糕濾杯 185" } }
+      }
+    },
+    "recipe.kalita.notes" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Flat-bottom brewer rewards centered pulse pours for balanced body and sweetness." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "平底蛋糕濾杯適合中心分段注水，口感圓潤飽滿且甜感突出。" } }
+      }
+    },
+    "recipe.kalita.s1.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Bloom" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "悶蒸" } }
+      }
+    },
+    "recipe.kalita.s1.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Evenly saturate the flat coffee bed." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "均勻浸潤平底粉床。" } }
+      }
+    },
+    "recipe.kalita.s2.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pulse 1" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第一段注水" } }
+      }
+    },
+    "recipe.kalita.s2.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pour steadily in small circles near the center." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "於中心小範圍穩定畫圓注水。" } }
+      }
+    },
+    "recipe.kalita.s3.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pulse 2" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "第二段注水" } }
+      }
+    },
+    "recipe.kalita.s3.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep the water level consistent without overflowing the waves." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "保持水位穩定，避免超出濾紙波浪緣。" } }
+      }
+    },
+    "recipe.kalita.s4.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Final Pulse" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "最終注水" } }
+      }
+    },
+    "recipe.kalita.s4.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hit target weight with a slow, centered finish." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "於中心細水慢注收尾，精準達成目標重量。" } }
+      }
+    },
+    "recipe.kalita.s5.name" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Drawdown" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "收尾滴濾" } }
+      }
+    },
+    "recipe.kalita.s5.note" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Let the flat bed drain evenly." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "靜待平底粉層均勻滴濾完成。" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

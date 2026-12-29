@@ -3,6 +3,7 @@ import SwiftUI
 struct RecipesView: View {
     @Bindable var recipeStore: RecipeStore
     let onSelectForBrew: (BrewRecipe) -> Void
+    @Environment(\.locale) private var locale
 
     @State private var editingRecipe: BrewRecipe?
     @State private var creatingNewRecipe = false
@@ -14,26 +15,31 @@ struct RecipesView: View {
                 let custom = recipeStore.recipes.filter { !$0.isBuiltIn }
 
                 if !custom.isEmpty {
-                    Section("Custom Recipes") {
+                    Section(L10n.text("recipes.section.custom", locale: locale)) {
                         ForEach(custom) { recipe in
                             recipeRow(recipe)
                         }
                     }
+                    .listRowBackground(BrewTheme.cardSurface)
                 }
 
-                Section("Curated Pour-Over Recipes") {
+                Section(L10n.text("recipes.section.curated", locale: locale)) {
                     ForEach(builtIn) { recipe in
                         recipeRow(recipe)
                     }
                 }
+                .listRowBackground(BrewTheme.cardSurface)
             }
-            .navigationTitle("Recipes")
+            .scrollContentBackground(.hidden)
+            .background(BrewTheme.canvasBackground)
+            .navigationTitle(L10n.text("nav.recipes", locale: locale))
+            .toolbarBackground(BrewTheme.canvasBackground, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         creatingNewRecipe = true
                     } label: {
-                        Label("New Recipe", systemImage: "plus")
+                        Label(L10n.text("nav.newRecipe", locale: locale), systemImage: "plus")
                     }
                 }
             }
@@ -42,11 +48,15 @@ struct RecipesView: View {
                     recipeStore.saveCustomRecipe(saved)
                     onSelectForBrew(saved)
                 }
+                .tint(BrewTheme.accent)
+                .environment(\.locale, locale)
             }
             .sheet(item: $editingRecipe) { recipe in
                 RecipeEditorView(recipe: recipe) { saved in
                     recipeStore.saveCustomRecipe(saved)
                 }
+                .tint(BrewTheme.accent)
+                .environment(\.locale, locale)
             }
         }
     }
@@ -54,40 +64,42 @@ struct RecipesView: View {
     private func recipeRow(_ recipe: BrewRecipe) -> some View {
         let isSelected = recipe.id == recipeStore.selectedRecipeID
         let totalWater = Int(recipe.defaultTotalWaterGrams.rounded())
+        let notes = recipe.displayNotes(in: locale)
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Image(systemName: recipe.method.systemImage)
                     .font(.body)
-                    .foregroundStyle(Color("AccentColor"))
-                    .frame(width: 32, height: 32)
-                    .background(Color("AccentColor").opacity(0.14), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .foregroundStyle(BrewTheme.accent)
+                    .frame(width: 34, height: 34)
+                    .background(BrewTheme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        Text(recipe.name)
+                        Text(recipe.displayName(in: locale))
                             .font(.headline)
+                            .foregroundStyle(BrewTheme.primaryText)
                         if isSelected {
-                            Text("Active")
+                            Text(L10n.text("recipes.activeBadge", locale: locale))
                                 .font(.caption2.weight(.bold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Color("AccentColor").opacity(0.18), in: Capsule())
-                                .foregroundStyle(Color("AccentColor"))
+                                .background(BrewTheme.accent.opacity(0.18), in: Capsule())
+                                .foregroundStyle(BrewTheme.accent)
                         }
                     }
-                    Text("\(recipe.method.rawValue)  •  \(Int(recipe.defaultDoseGrams.rounded()))g → \(totalWater)g  •  \(BrewCoordinator.formatTime(recipe.totalDurationSeconds))")
+                    Text("\(recipe.method.localizedName(in: locale))  •  \(Int(recipe.defaultDoseGrams.rounded()))g → \(totalWater)g  •  \(BrewCoordinator.formatTime(recipe.totalDurationSeconds))")
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                 }
 
                 Spacer()
             }
 
-            if !recipe.notes.isEmpty {
-                Text(recipe.notes)
+            if !notes.isEmpty {
+                Text(notes)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BrewTheme.secondaryText)
                     .lineLimit(2)
             }
 
@@ -95,7 +107,7 @@ struct RecipesView: View {
                 Button {
                     onSelectForBrew(recipe)
                 } label: {
-                    Label("Brew", systemImage: "play.fill")
+                    Label(L10n.text("recipes.brewButton", locale: locale), systemImage: "play.fill")
                         .font(.caption.weight(.semibold))
                 }
                 .buttonStyle(.borderedProminent)
@@ -103,10 +115,10 @@ struct RecipesView: View {
 
                 if recipe.isBuiltIn {
                     Button {
-                        let copy = recipeStore.duplicateRecipe(recipe)
+                        let copy = recipeStore.duplicateRecipe(recipe, locale: locale)
                         editingRecipe = copy
                     } label: {
-                        Label("Customize", systemImage: "doc.on.doc")
+                        Label(L10n.text("recipes.customizeButton", locale: locale), systemImage: "doc.on.doc")
                             .font(.caption.weight(.medium))
                     }
                     .buttonStyle(.bordered)
@@ -115,7 +127,7 @@ struct RecipesView: View {
                     Button {
                         editingRecipe = recipe
                     } label: {
-                        Label("Edit", systemImage: "pencil")
+                        Label(L10n.text("recipes.editButton", locale: locale), systemImage: "pencil")
                             .font(.caption.weight(.medium))
                     }
                     .buttonStyle(.bordered)

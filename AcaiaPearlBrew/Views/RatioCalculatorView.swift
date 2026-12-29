@@ -3,6 +3,7 @@ import SwiftUI
 struct RatioCalculatorView: View {
     @Bindable var recipeStore: RecipeStore
     let onApplyAndBrew: (UUID, Double, Double) -> Void
+    @Environment(\.locale) private var locale
 
     @State private var selectedRecipeID: UUID
     @State private var doseGrams: Double
@@ -44,13 +45,18 @@ struct RatioCalculatorView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(BrewTheme.canvasBackground.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
                 Button {
                     onApplyAndBrew(selectedRecipe.id, doseGrams, ratio)
                 } label: {
                     Label(
-                        "Brew \(Int(totalWaterGrams.rounded())) g with \(selectedRecipe.name)",
+                        L10n.format(
+                            "calc.applyButtonFormat",
+                            locale: locale,
+                            Int(totalWaterGrams.rounded()),
+                            selectedRecipe.displayName(in: locale)
+                        ),
                         systemImage: "cup.and.saucer.fill"
                     )
                     .font(.headline)
@@ -60,9 +66,15 @@ struct RatioCalculatorView: View {
                 .buttonStyle(.borderedProminent)
                 .padding(.horizontal)
                 .padding(.vertical, 10)
-                .background(.ultraThinMaterial)
+                .background(BrewTheme.cardSurface.opacity(0.95))
+                .overlay(alignment: .top) {
+                    Rectangle()
+                        .fill(BrewTheme.cardBorder)
+                        .frame(height: 1)
+                }
             }
-            .navigationTitle("Ratio Calculator")
+            .navigationTitle(L10n.text("nav.calculator", locale: locale))
+            .toolbarBackground(BrewTheme.canvasBackground, for: .navigationBar)
             .onChange(of: recipeStore.selectedRecipeID) { _, newValue in
                 selectedRecipeID = newValue
                 doseGrams = recipeStore.activeDoseGrams
@@ -76,49 +88,49 @@ struct RatioCalculatorView: View {
     private var summaryCard: some View {
         HStack {
             summaryColumn(
-                title: "COFFEE",
+                title: L10n.text("calc.coffee", locale: locale),
                 value: formatDose(doseGrams),
                 unit: "g"
             )
             Spacer()
             Text(":")
                 .font(.title.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BrewTheme.secondaryText)
             Spacer()
             summaryColumn(
-                title: "RATIO",
+                title: L10n.text("calc.ratio", locale: locale),
                 value: "1:\(String(format: "%.1f", ratio))",
                 unit: nil
             )
             Spacer()
             Text("=")
                 .font(.title.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BrewTheme.secondaryText)
             Spacer()
             summaryColumn(
-                title: "WATER",
+                title: L10n.text("calc.water", locale: locale),
                 value: "\(Int(totalWaterGrams.rounded()))",
                 unit: "g",
                 highlighted: true
             )
         }
-        .padding(18)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .cozyCard(cornerRadius: 20, padding: 18, hero: true)
     }
 
     private func summaryColumn(title: String, value: String, unit: String?, highlighted: Bool = false) -> some View {
         VStack(spacing: 4) {
             Text(title)
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .tracking(0.6)
+                .foregroundStyle(BrewTheme.secondaryText)
             HStack(alignment: .lastTextBaseline, spacing: 2) {
                 Text(value)
                     .font(.title2.weight(.bold).monospacedDigit())
-                    .foregroundStyle(highlighted ? Color("AccentColor") : .primary)
+                    .foregroundStyle(highlighted ? BrewTheme.accent : BrewTheme.primaryText)
                 if let unit {
                     Text(unit)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(BrewTheme.secondaryText)
                 }
             }
         }
@@ -129,8 +141,9 @@ struct RatioCalculatorView: View {
             // Coffee Dose Slider
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text("Coffee Dose")
+                    Text(L10n.text("calc.coffeeDose", locale: locale))
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(BrewTheme.primaryText)
                     Spacer()
                     Stepper(
                         "\(formatDose(doseGrams)) g",
@@ -141,6 +154,7 @@ struct RatioCalculatorView: View {
                     .labelsHidden()
                     Text("\(formatDose(doseGrams)) g")
                         .font(.subheadline.weight(.bold).monospacedDigit())
+                        .foregroundStyle(BrewTheme.primaryText)
                         .frame(width: 56, alignment: .trailing)
                 }
                 Slider(
@@ -148,15 +162,17 @@ struct RatioCalculatorView: View {
                     in: RatioCalculator.minDoseGrams...60.0,
                     step: 0.5
                 )
+                .tint(BrewTheme.accent)
             }
 
-            Divider()
+            Divider().overlay(BrewTheme.cardBorder)
 
             // Ratio Slider
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text("Brew Ratio")
+                    Text(L10n.text("calc.brewRatio", locale: locale))
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(BrewTheme.primaryText)
                     Spacer()
                     Stepper(
                         "1:\(String(format: "%.1f", ratio))",
@@ -167,6 +183,7 @@ struct RatioCalculatorView: View {
                     .labelsHidden()
                     Text("1:\(String(format: "%.1f", ratio))")
                         .font(.subheadline.weight(.bold).monospacedDigit())
+                        .foregroundStyle(BrewTheme.primaryText)
                         .frame(width: 56, alignment: .trailing)
                 }
                 Slider(
@@ -174,15 +191,17 @@ struct RatioCalculatorView: View {
                     in: 12.0...20.0,
                     step: 0.1
                 )
+                .tint(BrewTheme.accent)
             }
 
-            Divider()
+            Divider().overlay(BrewTheme.cardBorder)
 
             // Target Water Direct Adjuster (recalculates dose keeping ratio constant)
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("Target Water")
+                    Text(L10n.text("calc.targetWater", locale: locale))
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(BrewTheme.primaryText)
                     Spacer()
                     HStack(spacing: 6) {
                         ForEach([250, 300, 400, 500], id: \.self) { water in
@@ -197,14 +216,14 @@ struct RatioCalculatorView: View {
                 }
             }
         }
-        .padding(16)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .cozyCard(cornerRadius: 18, padding: 16)
     }
 
     private var presetsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Ratio Presets")
+            Text(L10n.text("calc.ratioPresets", locale: locale))
                 .font(.subheadline.weight(.semibold))
+                .foregroundStyle(BrewTheme.primaryText)
 
             HStack(spacing: 8) {
                 ForEach(RatioPreset.all) { preset in
@@ -215,32 +234,32 @@ struct RatioCalculatorView: View {
                         VStack(spacing: 2) {
                             Text(preset.label)
                                 .font(.caption.weight(.bold).monospacedDigit())
-                            Text(preset.description)
+                            Text(preset.localizedDescription(in: locale))
                                 .font(.caption2)
                                 .lineLimit(1)
-                                .minimumScaleFactor(0.8)
+                                .minimumScaleFactor(0.75)
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                     }
                     .buttonStyle(.bordered)
-                    .tint(isSelected ? Color("AccentColor") : .secondary)
+                    .tint(isSelected ? BrewTheme.accent : BrewTheme.secondaryText)
                 }
             }
         }
-        .padding(16)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .cozyCard(cornerRadius: 18, padding: 16)
     }
 
     private var scaledPreviewCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Auto-Scaled Pour Steps")
+                Text(L10n.text("calc.scaledSteps", locale: locale))
                     .font(.headline)
+                    .foregroundStyle(BrewTheme.primaryText)
                 Spacer()
-                Picker("Recipe", selection: $selectedRecipeID) {
+                Picker("", selection: $selectedRecipeID) {
                     ForEach(recipeStore.recipes) { recipe in
-                        Text(recipe.name).tag(recipe.id)
+                        Text(recipe.displayName(in: locale)).tag(recipe.id)
                     }
                 }
                 .pickerStyle(.menu)
@@ -250,15 +269,16 @@ struct RatioCalculatorView: View {
                 HStack {
                     Image(systemName: stage.stage.kind.systemImage)
                         .font(.caption)
-                        .foregroundStyle(Color("AccentColor"))
+                        .foregroundStyle(BrewTheme.accent)
                         .frame(width: 22)
 
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(stage.stage.name)
+                        Text(stage.stage.displayName(in: locale))
                             .font(.subheadline.weight(.medium))
+                            .foregroundStyle(BrewTheme.primaryText)
                         Text("\(BrewCoordinator.formatTime(stage.startTimeSeconds)) – \(BrewCoordinator.formatTime(stage.endTimeSeconds))")
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
 
                     Spacer()
@@ -267,21 +287,21 @@ struct RatioCalculatorView: View {
                         VStack(alignment: .trailing, spacing: 1) {
                             Text("\(Int(stage.cumulativeTargetGrams.rounded())) g")
                                 .font(.subheadline.weight(.bold).monospacedDigit())
-                            Text("pour +\(Int(stage.stageWaterGrams.rounded())) g")
+                                .foregroundStyle(BrewTheme.primaryText)
+                            Text(L10n.format("calc.pourDeltaFormat", locale: locale, Int(stage.stageWaterGrams.rounded())))
                                 .font(.caption2.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(BrewTheme.secondaryText)
                         }
                     } else {
-                        Text(stage.stage.kind.rawValue)
+                        Text(stage.stage.kind.localizedName(in: locale))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(BrewTheme.secondaryText)
                     }
                 }
                 .padding(.vertical, 4)
             }
         }
-        .padding(16)
-        .background(.background, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .cozyCard(cornerRadius: 18, padding: 16)
     }
 
     private func formatDose(_ dose: Double) -> String {
