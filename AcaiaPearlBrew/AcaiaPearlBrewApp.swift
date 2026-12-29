@@ -21,6 +21,7 @@ struct AcaiaPearlBrewApp: App {
         WindowGroup {
             ContentView(coordinator: coordinator)
                 .tint(BrewTheme.accent)
+                .preferredColorScheme(.light)
                 .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
     }

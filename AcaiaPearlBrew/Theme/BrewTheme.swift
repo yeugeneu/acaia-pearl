@@ -1,124 +1,81 @@
 import SwiftUI
-#if canImport(UIKit)
-import UIKit
-#endif
 
-/// Organic minimalist warm linen, greige plaster, natural oak, and muted sage palette
-/// inspired by sunlit Japandi interiors—adapting gracefully between Light and Dark Mode.
+/// Ultra-light, airy "Coffee Palette":
+/// Foam (#EBE9DF), Latte (#D4C2B2), Cappuccino (#B8978C), London Fog (#C6C0BD), Mocha (#A38F85)
+/// resting on a soft warm milk canvas (#F7F3F0).
 public enum BrewTheme {
-    /// Warm plaster greige in Light Mode; soft charcoal walnut in Dark Mode.
-    public static let canvasBackground = adaptive(
-        light: (0.918, 0.898, 0.863), // #EAE5DC
-        dark:  (0.110, 0.098, 0.086)  // #1C1916
-    )
+    // MARK: - Core Reference Swatches
 
-    /// Sunlit bouclé ivory linen card surface in Light Mode; smoked oak in Dark Mode.
-    public static let cardSurface = adaptive(
-        light: (0.969, 0.957, 0.937), // #F7F4EF
-        dark:  (0.149, 0.133, 0.118)  // #26221E
-    )
+    /// Foam — #EBE9DF
+    public static let foam = Color(red: 0.922, green: 0.914, blue: 0.875)
 
-    /// Woven oatmeal taupe secondary fill in Light Mode; warm umber stone in Dark Mode.
-    public static let elevatedSurface = adaptive(
-        light: (0.875, 0.847, 0.800), // #DFD8CC
-        dark:  (0.192, 0.173, 0.149)  // #312C26
-    )
+    /// Latte — #D4C2B2
+    public static let latte = Color(red: 0.831, green: 0.761, blue: 0.698)
 
-    /// Natural oak wood accent in Light Mode; warm sunlit rattan-oak in Dark Mode.
-    public static let accent = adaptive(
-        light: (0.522, 0.384, 0.267), // #856244
-        dark:  (0.659, 0.525, 0.396)  // #A88665
-    )
+    /// Cappuccino — #B8978C
+    public static let cappuccino = Color(red: 0.722, green: 0.592, blue: 0.549)
 
-    /// Soft woven rattan secondary highlight.
-    public static let cremaGold = adaptive(
-        light: (0.655, 0.561, 0.447), // #A78F72
-        dark:  (0.769, 0.659, 0.510)  // #C4A882
-    )
+    /// London Fog — #C6C0BD
+    public static let londonFog = Color(red: 0.776, green: 0.753, blue: 0.741)
 
-    /// Deep walnut shadow ink in Light Mode; soft ivory linen text in Dark Mode.
-    public static let primaryText = adaptive(
-        light: (0.212, 0.169, 0.133), // #362B22
-        dark:  (0.949, 0.929, 0.902)  // #F2EDE6
-    )
+    /// Mocha — #A38F85
+    public static let mocha = Color(red: 0.639, green: 0.561, blue: 0.522)
 
-    /// Warm stone taupe secondary text in Light Mode; soft greige in Dark Mode.
-    public static let secondaryText = adaptive(
-        light: (0.431, 0.392, 0.345), // #6E6458
-        dark:  (0.678, 0.639, 0.592)  // #ADA397
-    )
+    // MARK: - Semantic Tokens
 
-    /// Subtle sand-taupe hairline border in Light Mode; muted taupe-charcoal in Dark Mode.
-    public static let cardBorder = adaptive(
-        light: (0.827, 0.792, 0.741), // #D3CABD
-        dark:  (0.243, 0.216, 0.188)  // #3E3730
-    )
+    /// Airy warm milk canvas (#F7F3F0) matching the palette backdrop.
+    public static let canvasBackground = Color(red: 0.969, green: 0.953, blue: 0.941)
 
-    /// Earthy muted olive-sage for target reached / connected status.
-    public static let sage = adaptive(
-        light: (0.388, 0.439, 0.357), // #63705B
-        dark:  (0.557, 0.608, 0.506)  // #8E9B81
-    )
+    /// Light sunlit cream card surface (#FDFBF9).
+    public static let cardSurface = Color(red: 0.992, green: 0.984, blue: 0.976)
 
-    /// Warm wheat-rattan tone for "slow down / approaching target" cues.
-    public static let honeyWarning = adaptive(
-        light: (0.663, 0.514, 0.286), // #A98349
-        dark:  (0.788, 0.655, 0.439)  // #C9A770
-    )
+    /// Soft Foam fill (#EBE9DF) for secondary containers, tracks, and inactive badges.
+    public static let elevatedSurface = foam
 
-    /// Matte clay ceramic tone for armed / waiting-for-pour banner.
-    public static let terracotta = adaptive(
-        light: (0.604, 0.447, 0.329), // #9A7254
-        dark:  (0.722, 0.573, 0.447)  // #B89272
-    )
+    /// Primary Mocha accent (#A38F85) for buttons, active indicators, and sliders.
+    public static let accent = mocha
 
-    /// Calm warm driftwood stone for drawdown stage.
-    public static let spicedPlum = adaptive(
-        light: (0.478, 0.435, 0.408), // #7A6F68
-        dark:  (0.620, 0.576, 0.545)  // #9E938B
-    )
+    /// Soft Latte highlight (#D4C2B2).
+    public static let cremaGold = latte
 
-    /// Ultra-soft diffuse daylight shadow for linen cards.
-    public static let cardShadow = adaptive(
-        light: (0.235, 0.192, 0.145, 0.06),
-        dark:  (0.000, 0.000, 0.000, 0.26)
-    )
+    /// Soft deep mocha-charcoal ink (#4A3F3A) for crisp, gentle readability.
+    public static let primaryText = Color(red: 0.290, green: 0.247, blue: 0.227)
 
-    /// Airy sunlit linen-to-plaster sheen for hero telemetry cards.
+    /// Muted mocha secondary text (#84736B).
+    public static let secondaryText = Color(red: 0.518, green: 0.451, blue: 0.420)
+
+    /// Delicate London Fog hairline card border (#C6C0BD at 45%).
+    public static let cardBorder = londonFog.opacity(0.45)
+
+    /// Soft powdery sage-foam for connected / target reached states (#8F9D89).
+    public static let sage = Color(red: 0.561, green: 0.616, blue: 0.537)
+
+    /// Warm Latte tone for "slow down / approaching target" cues (#C4AA94).
+    public static let honeyWarning = Color(red: 0.769, green: 0.667, blue: 0.580)
+
+    /// Dusty Cappuccino (#B8978C) for armed / waiting-for-pour cues.
+    public static let terracotta = cappuccino
+
+    /// Soft misty London Fog (#A69F9B) for calm drawdown stage.
+    public static let spicedPlum = Color(red: 0.651, green: 0.624, blue: 0.608)
+
+    /// Whisper-soft warm shadow for floating light cards.
+    public static let cardShadow = Color(red: 0.639, green: 0.561, blue: 0.522, opacity: 0.08)
+
+    /// Delicate cream-to-foam wash for hero telemetry cards.
     public static var heroGradient: LinearGradient {
         LinearGradient(
             colors: [
                 cardSurface,
-                elevatedSurface.opacity(0.32),
+                foam.opacity(0.55),
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
     }
-
-    private static func adaptive(
-        light: (Double, Double, Double),
-        dark: (Double, Double, Double)
-    ) -> Color {
-        adaptive(light: (light.0, light.1, light.2, 1.0), dark: (dark.0, dark.1, dark.2, 1.0))
-    }
-
-    private static func adaptive(
-        light: (Double, Double, Double, Double),
-        dark: (Double, Double, Double, Double)
-    ) -> Color {
-        #if canImport(UIKit)
-        Color(uiColor: UIColor { traits in
-            let c = traits.userInterfaceStyle == .dark ? dark : light
-            return UIColor(red: c.0, green: c.1, blue: c.2, alpha: c.3)
-        })
-        #else
-        Color(red: light.0, green: light.1, blue: light.2, opacity: light.3)
-        #endif
-    }
 }
 
-/// Reusable organic linen card container modifier with soft sand border and diffuse daylight shadow.
+/// Reusable light, airy card container with subtle London Fog hairline border and whisper shadow.
 struct CozyCardModifier: ViewModifier {
     var cornerRadius: CGFloat = 18
     var padding: CGFloat = 16
@@ -135,7 +92,7 @@ struct CozyCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(BrewTheme.cardBorder, lineWidth: 1)
             }
-            .shadow(color: BrewTheme.cardShadow, radius: 12, x: 0, y: 4)
+            .shadow(color: BrewTheme.cardShadow, radius: 10, x: 0, y: 4)
     }
 }
 

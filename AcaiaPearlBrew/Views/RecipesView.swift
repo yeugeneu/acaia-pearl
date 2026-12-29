@@ -49,6 +49,7 @@ struct RecipesView: View {
                     onSelectForBrew(saved)
                 }
                 .tint(BrewTheme.accent)
+                .preferredColorScheme(.light)
                 .environment(\.locale, locale)
             }
             .sheet(item: $editingRecipe) { recipe in
@@ -56,6 +57,7 @@ struct RecipesView: View {
                     recipeStore.saveCustomRecipe(saved)
                 }
                 .tint(BrewTheme.accent)
+                .preferredColorScheme(.light)
                 .environment(\.locale, locale)
             }
         }

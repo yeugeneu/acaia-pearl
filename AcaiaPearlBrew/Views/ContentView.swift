@@ -60,6 +60,7 @@ struct ContentView: View {
         .sheet(isPresented: $showingScaleSheet) {
             ScaleConnectionSheet(scaleService: coordinator.scaleService)
                 .tint(BrewTheme.accent)
+                .preferredColorScheme(.light)
                 .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
         .sheet(isPresented: $showingSettingsSheet) {
@@ -67,6 +68,7 @@ struct ContentView: View {
                 coordinator.syncRecipeAndSettings()
             }
             .tint(BrewTheme.accent)
+            .preferredColorScheme(.light)
             .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
         .onChange(of: coordinator.recipeStore.recipes) { _, _ in
