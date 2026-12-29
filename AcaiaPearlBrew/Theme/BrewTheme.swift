@@ -3,93 +3,93 @@ import SwiftUI
 import UIKit
 #endif
 
-/// Warm, cozy pour-over café color palette adapting gracefully between Light ("Warm Morning Linen")
-/// and Dark ("Evening Espresso Bar") appearances.
+/// Organic minimalist warm linen, greige plaster, natural oak, and muted sage palette
+/// inspired by sunlit Japandi interiors—adapting gracefully between Light and Dark Mode.
 public enum BrewTheme {
-    /// Warm oat-linen background in Light Mode; deep espresso roast in Dark Mode.
+    /// Warm plaster greige in Light Mode; soft charcoal walnut in Dark Mode.
     public static let canvasBackground = adaptive(
-        light: (0.969, 0.945, 0.910), // #F7F1E8
-        dark:  (0.102, 0.078, 0.067)  // #1A1411
+        light: (0.918, 0.898, 0.863), // #EAE5DC
+        dark:  (0.110, 0.098, 0.086)  // #1C1916
     )
 
-    /// Soft cream card surface in Light Mode; dark walnut in Dark Mode.
+    /// Sunlit bouclé ivory linen card surface in Light Mode; smoked oak in Dark Mode.
     public static let cardSurface = adaptive(
-        light: (1.000, 0.984, 0.961), // #FFFBF5
-        dark:  (0.149, 0.118, 0.102)  // #261E1A
+        light: (0.969, 0.957, 0.937), // #F7F4EF
+        dark:  (0.149, 0.133, 0.118)  // #26221E
     )
 
-    /// Warm sand secondary fill in Light Mode; roasted cocoa in Dark Mode.
+    /// Woven oatmeal taupe secondary fill in Light Mode; warm umber stone in Dark Mode.
     public static let elevatedSurface = adaptive(
-        light: (0.937, 0.898, 0.847), // #EFE5D8
-        dark:  (0.196, 0.153, 0.133)  // #322722
+        light: (0.875, 0.847, 0.800), // #DFD8CC
+        dark:  (0.192, 0.173, 0.149)  // #312C26
     )
 
-    /// Primary roasted copper-caramel accent.
+    /// Natural oak wood accent in Light Mode; warm sunlit rattan-oak in Dark Mode.
     public static let accent = adaptive(
-        light: (0.722, 0.365, 0.169), // #B85D2B
-        dark:  (0.898, 0.553, 0.306)  // #E58D4E
+        light: (0.522, 0.384, 0.267), // #856244
+        dark:  (0.659, 0.525, 0.396)  // #A88665
     )
 
-    /// Secondary golden crema highlight.
+    /// Soft woven rattan secondary highlight.
     public static let cremaGold = adaptive(
-        light: (0.784, 0.541, 0.231), // #C88A3B
-        dark:  (0.910, 0.694, 0.361)  // #E8B15C
+        light: (0.655, 0.561, 0.447), // #A78F72
+        dark:  (0.769, 0.659, 0.510)  // #C4A882
     )
 
-    /// Deep roasted espresso ink in Light Mode; warm steamed milk cream in Dark Mode.
+    /// Deep walnut shadow ink in Light Mode; soft ivory linen text in Dark Mode.
     public static let primaryText = adaptive(
-        light: (0.165, 0.114, 0.086), // #2A1D16
-        dark:  (0.965, 0.929, 0.894)  // #F6EDE4
+        light: (0.212, 0.169, 0.133), // #362B22
+        dark:  (0.949, 0.929, 0.902)  // #F2EDE6
     )
 
-    /// Soft mocha muted text in Light Mode; warm latte in Dark Mode.
+    /// Warm stone taupe secondary text in Light Mode; soft greige in Dark Mode.
     public static let secondaryText = adaptive(
-        light: (0.455, 0.369, 0.318), // #745E51
-        dark:  (0.722, 0.639, 0.580)  // #B8A394
+        light: (0.431, 0.392, 0.345), // #6E6458
+        dark:  (0.678, 0.639, 0.592)  // #ADA397
     )
 
-    /// Delicate biscuit hairline border in Light Mode; warm charcoal in Dark Mode.
+    /// Subtle sand-taupe hairline border in Light Mode; muted taupe-charcoal in Dark Mode.
     public static let cardBorder = adaptive(
-        light: (0.902, 0.847, 0.780), // #E6D8C7
-        dark:  (0.243, 0.188, 0.157)  // #3E3028
+        light: (0.827, 0.792, 0.741), // #D3CABD
+        dark:  (0.243, 0.216, 0.188)  // #3E3730
     )
 
-    /// Warm sage green for target reached / connected status.
+    /// Earthy muted olive-sage for target reached / connected status.
     public static let sage = adaptive(
-        light: (0.306, 0.478, 0.357), // #4E7A5B
-        dark:  (0.486, 0.710, 0.545)  // #7CB58B
+        light: (0.388, 0.439, 0.357), // #63705B
+        dark:  (0.557, 0.608, 0.506)  // #8E9B81
     )
 
-    /// Honey amber for "slow down / approaching target" cues.
+    /// Warm wheat-rattan tone for "slow down / approaching target" cues.
     public static let honeyWarning = adaptive(
-        light: (0.780, 0.518, 0.141), // #C78424
-        dark:  (0.941, 0.710, 0.337)  // #F0B556
+        light: (0.663, 0.514, 0.286), // #A98349
+        dark:  (0.788, 0.655, 0.439)  // #C9A770
     )
 
-    /// Warm terracotta for armed / waiting-for-pour banner.
+    /// Matte clay ceramic tone for armed / waiting-for-pour banner.
     public static let terracotta = adaptive(
-        light: (0.753, 0.424, 0.278), // #C06C47
-        dark:  (0.910, 0.573, 0.420)  // #E8926B
+        light: (0.604, 0.447, 0.329), // #9A7254
+        dark:  (0.722, 0.573, 0.447)  // #B89272
     )
 
-    /// Cozy spiced plum-cocoa for drawdown stage.
+    /// Calm warm driftwood stone for drawdown stage.
     public static let spicedPlum = adaptive(
-        light: (0.482, 0.337, 0.408), // #7B5668
-        dark:  (0.710, 0.549, 0.627)  // #B58CA0
+        light: (0.478, 0.435, 0.408), // #7A6F68
+        dark:  (0.620, 0.576, 0.545)  // #9E938B
     )
 
-    /// Soft warm shadow for cards.
+    /// Ultra-soft diffuse daylight shadow for linen cards.
     public static let cardShadow = adaptive(
-        light: (0.290, 0.180, 0.100, 0.07),
-        dark:  (0.000, 0.000, 0.000, 0.28)
+        light: (0.235, 0.192, 0.145, 0.06),
+        dark:  (0.000, 0.000, 0.000, 0.26)
     )
 
-    /// Subtle warm top-to-bottom sheen for hero telemetry cards.
+    /// Airy sunlit linen-to-plaster sheen for hero telemetry cards.
     public static var heroGradient: LinearGradient {
         LinearGradient(
             colors: [
                 cardSurface,
-                elevatedSurface.opacity(0.45),
+                elevatedSurface.opacity(0.32),
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -118,7 +118,7 @@ public enum BrewTheme {
     }
 }
 
-/// Reusable warm café card container modifier with soft border and subtle shadow.
+/// Reusable organic linen card container modifier with soft sand border and diffuse daylight shadow.
 struct CozyCardModifier: ViewModifier {
     var cornerRadius: CGFloat = 18
     var padding: CGFloat = 16
@@ -135,7 +135,7 @@ struct CozyCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(BrewTheme.cardBorder, lineWidth: 1)
             }
-            .shadow(color: BrewTheme.cardShadow, radius: 10, x: 0, y: 4)
+            .shadow(color: BrewTheme.cardShadow, radius: 12, x: 0, y: 4)
     }
 }
 
