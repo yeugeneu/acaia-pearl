@@ -1,6 +1,6 @@
 # Xcode
 xcuserdata/
-*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/
 *.xcscmblueprint
 *.xccheckout
 build/
