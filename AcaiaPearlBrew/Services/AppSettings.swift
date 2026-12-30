@@ -11,6 +11,8 @@ public final class AppSettings {
     private static let keepAwakeKey = "acaia_pearl_keep_awake_v1"
     private static let syncScaleTimerKey = "acaia_pearl_sync_timer_v1"
     private static let appLanguageKey = "acaia_pearl_app_language_v1"
+    private static let soundEffectsKey = "acaia_pearl_sound_effects_v1"
+    private static let targetGreenFeedbackKey = "acaia_pearl_target_green_feedback_v1"
 
     /// Display language override (Follow System, English, or Traditional Chinese).
     public var appLanguage: AppLanguage {
@@ -30,6 +32,16 @@ public final class AppSettings {
     /// Enables haptic cues for auto-start, approaching targets, stage completions, and countdowns.
     public var hapticsEnabled: Bool {
         didSet { defaults.set(hapticsEnabled, forKey: Self.hapticsKey) }
+    }
+
+    /// Plays gentle café chimes when reaching target water weight and brew milestones.
+    public var soundEffectsEnabled: Bool {
+        didSet { defaults.set(soundEffectsEnabled, forKey: Self.soundEffectsKey) }
+    }
+
+    /// Washes the entire brew screen in soft sage green when target water weight is reached.
+    public var targetGreenFeedbackEnabled: Bool {
+        didSet { defaults.set(targetGreenFeedbackEnabled, forKey: Self.targetGreenFeedbackKey) }
     }
 
     /// Prevents the iPhone display from dimming or locking while a brew is armed or active.
@@ -56,6 +68,8 @@ public final class AppSettings {
         let savedThreshold = defaults.double(forKey: Self.thresholdKey)
         self.autoStartThresholdGrams = savedThreshold >= 0.5 ? savedThreshold : 1.5
         self.hapticsEnabled = defaults.object(forKey: Self.hapticsKey) as? Bool ?? true
+        self.soundEffectsEnabled = defaults.object(forKey: Self.soundEffectsKey) as? Bool ?? true
+        self.targetGreenFeedbackEnabled = defaults.object(forKey: Self.targetGreenFeedbackKey) as? Bool ?? true
         self.keepScreenAwakeWhileBrewing = defaults.object(forKey: Self.keepAwakeKey) as? Bool ?? true
         self.syncScaleTimer = defaults.object(forKey: Self.syncScaleTimerKey) as? Bool ?? true
     }

@@ -50,6 +50,18 @@ public enum BrewTheme {
     /// Soft powdery sage-foam for connected / target reached states (#8F9D89).
     public static let sage = Color(red: 0.561, green: 0.616, blue: 0.537)
 
+    /// Serene pastel sage-matcha full-screen canvas tint when target water weight is reached (#E2ECE0).
+    public static let targetReachedCanvas = Color(red: 0.886, green: 0.925, blue: 0.878)
+
+    /// Airy sage-white card surface while holding at target weight (#F2F7F0).
+    public static let targetReachedCard = Color(red: 0.949, green: 0.969, blue: 0.941)
+
+    /// Refined botanical sage accent for target-reached borders, checkmarks, and progress bar (#6A8767).
+    public static let targetReachedAccent = Color(red: 0.416, green: 0.529, blue: 0.404)
+
+    /// Subtle sage border for cards while at target weight.
+    public static let targetReachedBorder = targetReachedAccent.opacity(0.45)
+
     /// Warm Latte tone for "slow down / approaching target" cues (#C4AA94).
     public static let honeyWarning = Color(red: 0.769, green: 0.667, blue: 0.580)
 
@@ -68,6 +80,18 @@ public enum BrewTheme {
             colors: [
                 cardSurface,
                 foam.opacity(0.55),
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
+    /// Soft sage-to-cream wash for hero telemetry card when target water weight is reached.
+    public static var targetReachedHeroGradient: LinearGradient {
+        LinearGradient(
+            colors: [
+                targetReachedCard,
+                targetReachedCanvas.opacity(0.85),
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing

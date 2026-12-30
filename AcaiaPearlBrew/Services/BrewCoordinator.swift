@@ -13,6 +13,7 @@ public final class BrewCoordinator {
     public let recipeStore: RecipeStore
     public let settings: AppSettings
     @ObservationIgnored public let haptics: HapticsService
+    @ObservationIgnored public let sound: SoundFeedbackService
 
     public private(set) var engine: BrewSessionEngine
     public private(set) var lastCueBannerText: String?
@@ -24,12 +25,14 @@ public final class BrewCoordinator {
         scaleService: ScaleService,
         recipeStore: RecipeStore,
         settings: AppSettings,
-        haptics: HapticsService = HapticsService()
+        haptics: HapticsService = HapticsService(),
+        sound: SoundFeedbackService = SoundFeedbackService()
     ) {
         self.scaleService = scaleService
         self.recipeStore = recipeStore
         self.settings = settings
         self.haptics = haptics
+        self.sound = sound
         self.engine = BrewSessionEngine(
             scaledStages: recipeStore.activeScaledStages,
             config: settings.engineConfig
@@ -228,9 +231,16 @@ public final class BrewCoordinator {
         lastTickTimestamp = nil
     }
 
+    /// Lets the user preview the target-reached vibration and chime from Settings.
+    public func previewTargetReachedFeedback() {
+        haptics.play(.stageTargetReached(stageIndex: 0), enabled: settings.hapticsEnabled)
+        sound.play(.stageTargetReached(stageIndex: 0), enabled: settings.soundEffectsEnabled)
+    }
+
     private func handleCues(_ cues: [BrewCue]) {
         for cue in cues {
             haptics.play(cue, enabled: settings.hapticsEnabled)
+            sound.play(cue, enabled: settings.soundEffectsEnabled)
             switch cue {
             case .autoStarted:
                 lastCueBannerText = "Pour detected — timer started!"

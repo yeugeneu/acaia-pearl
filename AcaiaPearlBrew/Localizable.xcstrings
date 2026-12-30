@@ -781,6 +781,36 @@
         "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "回饋與顯示" } }
       }
     },
+    "brew.targetReachedBadge" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Target Reached" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "已達目標" } }
+      }
+    },
+    "settings.targetGreenScreen" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Green Screen on Target Reached" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "達目標水量時背景轉為柔和綠" } }
+      }
+    },
+    "settings.soundEffects" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sound Chimes" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "達標與階段音效提示" } }
+      }
+    },
+    "settings.testTargetFeedback" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Test Target Chime & Vibration" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "測試達標音效與震動" } }
+      }
+    },
+    "settings.feedbackFooter" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "When your pour reaches a stage's target weight, the screen washes in soft sage green with a warm chime and tactile vibration." } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "當注水達到目標水量時，整個背景會柔和轉為鼠尾草綠，並同時發出溫潤鈴聲與雙重震動提醒。" } }
+      }
+    },
     "settings.haptics" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Haptic Pour Cues" } },

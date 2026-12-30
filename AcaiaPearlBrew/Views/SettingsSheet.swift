@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsSheet: View {
     @Bindable var settings: AppSettings
     let onSettingsChanged: () -> Void
+    let onPreviewTargetFeedback: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -48,9 +49,25 @@ struct SettingsSheet: View {
                 }
                 .listRowBackground(BrewTheme.cardSurface)
 
-                Section(L10n.text("settings.section.feedback", locale: activeLocale)) {
+                Section {
+                    Toggle(L10n.text("settings.targetGreenScreen", locale: activeLocale), isOn: $settings.targetGreenFeedbackEnabled)
+                    Toggle(L10n.text("settings.soundEffects", locale: activeLocale), isOn: $settings.soundEffectsEnabled)
                     Toggle(L10n.text("settings.haptics", locale: activeLocale), isOn: $settings.hapticsEnabled)
                     Toggle(L10n.text("settings.keepAwake", locale: activeLocale), isOn: $settings.keepScreenAwakeWhileBrewing)
+
+                    Button {
+                        onPreviewTargetFeedback()
+                    } label: {
+                        Label(
+                            L10n.text("settings.testTargetFeedback", locale: activeLocale),
+                            systemImage: "bell.and.waves.left.and.right"
+                        )
+                        .foregroundStyle(BrewTheme.targetReachedAccent)
+                    }
+                } header: {
+                    Text(L10n.text("settings.section.feedback", locale: activeLocale))
+                } footer: {
+                    Text(L10n.text("settings.feedbackFooter", locale: activeLocale))
                 }
                 .listRowBackground(BrewTheme.cardSurface)
 

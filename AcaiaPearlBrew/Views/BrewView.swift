@@ -7,6 +7,32 @@ struct BrewView: View {
     let onOpenCalculator: () -> Void
     @Environment(\.locale) private var locale
 
+    /// True whenever the current pour stage (or total brew) has reached its target water weight.
+    private var isTargetWeightReached: Bool {
+        guard coordinator.settings.targetGreenFeedbackEnabled else { return false }
+        switch coordinator.guidance {
+        case .holdUntilNextStage, .finished:
+            return true
+        case .drawdown:
+            let tolerance = coordinator.engine.config.targetReachedToleranceGrams
+            return coordinator.totalTargetWaterGrams > 0
+                && coordinator.currentWeightGrams >= (coordinator.totalTargetWaterGrams - tolerance)
+        default:
+            return false
+        }
+    }
+
+    private var isApproachingTarget: Bool {
+        if case .slowDownNearTarget = coordinator.guidance {
+            return true
+        }
+        return false
+    }
+
+    private var activeCanvasBackground: Color {
+        isTargetWeightReached ? BrewTheme.targetReachedCanvas : BrewTheme.canvasBackground
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -24,13 +50,15 @@ struct BrewView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            .background(BrewTheme.canvasBackground.ignoresSafeArea())
+            .background(activeCanvasBackground.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
                 bottomControlBar
             }
+            .animation(.easeInOut(duration: 0.45), value: isTargetWeightReached)
+            .animation(.easeInOut(duration: 0.25), value: isApproachingTarget)
             .navigationTitle(L10n.text("nav.pourOver", locale: locale))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(BrewTheme.canvasBackground, for: .navigationBar)
+            .toolbarBackground(activeCanvasBackground, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -174,6 +202,11 @@ struct BrewView: View {
 
     private var telemetryHeroCard: some View {
         let targetWater = Int(coordinator.totalTargetWaterGrams.rounded())
+        let accentColor = isTargetWeightReached ? BrewTheme.targetReachedAccent : BrewTheme.accent
+        let borderColor: Color = isTargetWeightReached
+            ? BrewTheme.targetReachedAccent.opacity(0.65)
+            : (isApproachingTarget ? BrewTheme.honeyWarning : BrewTheme.cardBorder)
+        let borderWidth: CGFloat = (isTargetWeightReached || isApproachingTarget) ? 2 : 1
 
         return VStack(spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
@@ -185,7 +218,7 @@ struct BrewView: View {
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
                         Text(String(format: "%.1f", coordinator.currentWeightGrams))
                             .font(.system(size: 54, weight: .bold, design: .rounded))
-                            .foregroundStyle(BrewTheme.primaryText)
+                            .foregroundStyle(isTargetWeightReached ? BrewTheme.targetReachedAccent : BrewTheme.primaryText)
                             .monospacedDigit()
                             .contentTransition(.numericText())
                         Text("g")
@@ -196,23 +229,33 @@ struct BrewView: View {
 
                 Spacer()
 
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text(L10n.text("brew.metric.target", locale: locale))
-                        .font(.caption2.weight(.bold))
-                        .tracking(0.8)
-                        .foregroundStyle(BrewTheme.secondaryText)
+                VStack(alignment: .trailing, spacing: 6) {
+                    if isTargetWeightReached {
+                        Label(L10n.text("brew.targetReachedBadge", locale: locale), systemImage: "checkmark.circle.fill")
+                            .font(.caption2.weight(.bold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(BrewTheme.targetReachedAccent.opacity(0.16), in: Capsule())
+                            .foregroundStyle(BrewTheme.targetReachedAccent)
+                            .transition(.scale.combined(with: .opacity))
+                    } else {
+                        Text(L10n.text("brew.metric.target", locale: locale))
+                            .font(.caption2.weight(.bold))
+                            .tracking(0.8)
+                            .foregroundStyle(BrewTheme.secondaryText)
+                    }
                     Text("\(targetWater) g")
                         .font(.title2.weight(.bold).monospacedDigit())
-                        .foregroundStyle(BrewTheme.accent)
+                        .foregroundStyle(accentColor)
                 }
             }
 
             ProgressView(value: coordinator.overallWaterProgress)
-                .tint(BrewTheme.accent)
+                .tint(accentColor)
                 .scaleEffect(x: 1, y: 1.8, anchor: .center)
 
             Divider()
-                .overlay(BrewTheme.cardBorder)
+                .overlay(isTargetWeightReached ? BrewTheme.targetReachedBorder : BrewTheme.cardBorder)
 
             HStack {
                 telemetryMetric(
@@ -238,7 +281,20 @@ struct BrewView: View {
                 )
             }
         }
-        .cozyCard(cornerRadius: 22, padding: 20, hero: true)
+        .padding(20)
+        .background {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(
+                    isTargetWeightReached
+                        ? AnyShapeStyle(BrewTheme.targetReachedHeroGradient)
+                        : AnyShapeStyle(BrewTheme.heroGradient)
+                )
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(borderColor, lineWidth: borderWidth)
+        }
+        .shadow(color: BrewTheme.cardShadow, radius: 10, x: 0, y: 4)
     }
 
     private func telemetryMetric(title: String, value: String, unit: String?) -> some View {
@@ -455,10 +511,10 @@ struct BrewView: View {
         .padding(.horizontal)
         .padding(.top, 10)
         .padding(.bottom, 12)
-        .background(BrewTheme.cardSurface.opacity(0.95))
+        .background((isTargetWeightReached ? BrewTheme.targetReachedCard : BrewTheme.cardSurface).opacity(0.95))
         .overlay(alignment: .top) {
             Rectangle()
-                .fill(BrewTheme.cardBorder)
+                .fill(isTargetWeightReached ? BrewTheme.targetReachedBorder : BrewTheme.cardBorder)
                 .frame(height: 1)
         }
     }
@@ -614,14 +670,14 @@ struct BrewView: View {
                 icon: "checkmark.circle.fill",
                 headline: L10n.format("guidance.hold.headlineFormat", locale: locale, displayName),
                 detail: detail,
-                tint: BrewTheme.sage
+                tint: BrewTheme.targetReachedAccent
             )
         case .drawdown(let seconds):
             return GuidanceStyle(
                 icon: "hourglass",
                 headline: L10n.text("guidance.drawdown.headline", locale: locale),
                 detail: L10n.format("guidance.drawdown.detailFormat", locale: locale, BrewCoordinator.formatTime(seconds)),
-                tint: BrewTheme.spicedPlum
+                tint: isTargetWeightReached ? BrewTheme.targetReachedAccent : BrewTheme.spicedPlum
             )
         case .paused:
             return GuidanceStyle(
@@ -640,7 +696,7 @@ struct BrewView: View {
                     String(format: "%.1f", finalWeight),
                     BrewCoordinator.formatTime(totalTime)
                 ),
-                tint: BrewTheme.sage
+                tint: BrewTheme.targetReachedAccent
             )
         }
     }

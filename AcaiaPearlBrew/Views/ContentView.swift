@@ -64,9 +64,15 @@ struct ContentView: View {
                 .environment(\.locale, coordinator.settings.appLanguage.locale)
         }
         .sheet(isPresented: $showingSettingsSheet) {
-            SettingsSheet(settings: coordinator.settings) {
-                coordinator.syncRecipeAndSettings()
-            }
+            SettingsSheet(
+                settings: coordinator.settings,
+                onSettingsChanged: {
+                    coordinator.syncRecipeAndSettings()
+                },
+                onPreviewTargetFeedback: {
+                    coordinator.previewTargetReachedFeedback()
+                }
+            )
             .tint(BrewTheme.accent)
             .preferredColorScheme(.light)
             .environment(\.locale, coordinator.settings.appLanguage.locale)
