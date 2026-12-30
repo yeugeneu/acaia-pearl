@@ -1,0 +1,7 @@
+// Shared default bundle identifiers.
+// To configure your personal Apple ID Team & Bundle Identifier without dirtying git,
+// copy Config/Local.xcconfig.example to Config/Local.xcconfig (gitignored) and fill in your values.
+APP_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.app
+TESTS_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.tests
+
+#include? "Local.xcconfig"

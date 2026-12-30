@@ -70,6 +70,8 @@
 		F10000010000000000000014 /* BrewTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewTheme.swift; sourceTree = "<group>"; };
 		F10000010000000000000015 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		F10000010000000000000016 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F10000010000000000000017 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		F10000010000000000000018 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Local.xcconfig.example; sourceTree = "<group>"; };
 		F20000010000000000000001 /* RatioCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatioCalculatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000002 /* FlowRateEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRateEstimatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000003 /* BrewSessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewSessionEngineTests.swift; sourceTree = "<group>"; };
@@ -97,10 +99,20 @@
 		G00000010000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				G00000010000000000000003 /* Config */,
 				G10000010000000000000001 /* AcaiaPearlBrew */,
 				G20000010000000000000001 /* AcaiaPearlBrewTests */,
 				G00000010000000000000002 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		G00000010000000000000003 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F10000010000000000000017 /* Signing.xcconfig */,
+				F10000010000000000000018 /* Local.xcconfig.example */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		G00000010000000000000002 /* Products */ = {
@@ -338,6 +350,7 @@
 /* Begin XCBuildConfiguration section */
 		C00000010000000000000002 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F10000010000000000000017 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -360,6 +373,7 @@
 		};
 		C00000010000000000000003 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F10000010000000000000017 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -398,7 +412,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.app;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -423,7 +437,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.app;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -440,7 +454,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TESTS_BUNDLE_IDENTIFIER)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AcaiaPearlBrew.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AcaiaPearlBrew";
@@ -458,7 +472,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.acaia.pearlbrew.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TESTS_BUNDLE_IDENTIFIER)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AcaiaPearlBrew.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AcaiaPearlBrew";
