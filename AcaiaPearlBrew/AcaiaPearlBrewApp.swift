@@ -1,19 +1,32 @@
+import SwiftData
 import SwiftUI
 
 @main
 struct AcaiaPearlBrewApp: App {
+    private let modelContainer: ModelContainer
     @State private var coordinator: BrewCoordinator
     @State private var showingLaunchSplash = true
 
     init() {
+        let container: ModelContainer
+        do {
+            container = try BrewHistoryStore.makeContainer(inMemory: false)
+        } catch {
+            // Fall back to an in-memory container if on-disk store initialization ever fails.
+            container = try! BrewHistoryStore.makeContainer(inMemory: true)
+        }
+        self.modelContainer = container
+
         let scaleService = ScaleService()
         let recipeStore = RecipeStore()
         let settings = AppSettings()
+        let historyStore = BrewHistoryStore(modelContext: container.mainContext)
         _coordinator = State(
             initialValue: BrewCoordinator(
                 scaleService: scaleService,
                 recipeStore: recipeStore,
-                settings: settings
+                settings: settings,
+                historyStore: historyStore
             )
         )
     }
@@ -39,6 +52,7 @@ struct AcaiaPearlBrewApp: App {
                 }
             }
         }
+        .modelContainer(modelContainer)
     }
 }
 

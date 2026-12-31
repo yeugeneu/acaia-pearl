@@ -30,9 +30,14 @@
 		B10000010000000000000015 /* BrewTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000014 /* BrewTheme.swift */; };
 		B10000010000000000000016 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000015 /* Localization.swift */; };
 		B10000010000000000000017 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000016 /* Localizable.xcstrings */; };
+		B10000010000000000000018 /* BrewRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000001000000000000001A /* BrewRecord.swift */; };
+		B10000010000000000000019 /* BrewHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000001000000000000001B /* BrewHistoryStore.swift */; };
+		B1000001000000000000001A /* BrewHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000001000000000000001C /* BrewHistoryView.swift */; };
+		B1000001000000000000001B /* BrewRecordDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000001000000000000001D /* BrewRecordDetailView.swift */; };
 		B20000010000000000000001 /* RatioCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000001 /* RatioCalculatorTests.swift */; };
 		B20000010000000000000002 /* FlowRateEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000002 /* FlowRateEstimatorTests.swift */; };
 		B20000010000000000000003 /* BrewSessionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000003 /* BrewSessionEngineTests.swift */; };
+		B20000010000000000000004 /* BrewHistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000004 /* BrewHistoryStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -73,9 +78,14 @@
 		F10000010000000000000017 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		F10000010000000000000018 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Local.xcconfig.example; sourceTree = "<group>"; };
 		F10000010000000000000019 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1000001000000000000001A /* BrewRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewRecord.swift; sourceTree = "<group>"; };
+		F1000001000000000000001B /* BrewHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewHistoryStore.swift; sourceTree = "<group>"; };
+		F1000001000000000000001C /* BrewHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewHistoryView.swift; sourceTree = "<group>"; };
+		F1000001000000000000001D /* BrewRecordDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewRecordDetailView.swift; sourceTree = "<group>"; };
 		F20000010000000000000001 /* RatioCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatioCalculatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000002 /* FlowRateEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRateEstimatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000003 /* BrewSessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewSessionEngineTests.swift; sourceTree = "<group>"; };
+		F20000010000000000000004 /* BrewHistoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewHistoryStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -155,6 +165,8 @@
 				F10000010000000000000003 /* BrewRecipe.swift */,
 				F10000010000000000000004 /* BuiltInRecipes.swift */,
 				F10000010000000000000005 /* RecipeStore.swift */,
+				F1000001000000000000001A /* BrewRecord.swift */,
+				F1000001000000000000001B /* BrewHistoryStore.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -191,6 +203,8 @@
 				F10000010000000000000011 /* RecipeEditorView.swift */,
 				F10000010000000000000012 /* RatioCalculatorView.swift */,
 				F10000010000000000000013 /* SettingsSheet.swift */,
+				F1000001000000000000001C /* BrewHistoryView.swift */,
+				F1000001000000000000001D /* BrewRecordDetailView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -201,6 +215,7 @@
 				F20000010000000000000001 /* RatioCalculatorTests.swift */,
 				F20000010000000000000002 /* FlowRateEstimatorTests.swift */,
 				F20000010000000000000003 /* BrewSessionEngineTests.swift */,
+				F20000010000000000000004 /* BrewHistoryStoreTests.swift */,
 			);
 			path = AcaiaPearlBrewTests;
 			sourceTree = "<group>";
@@ -326,6 +341,10 @@
 				B10000010000000000000014 /* SettingsSheet.swift in Sources */,
 				B10000010000000000000015 /* BrewTheme.swift in Sources */,
 				B10000010000000000000016 /* Localization.swift in Sources */,
+				B10000010000000000000018 /* BrewRecord.swift in Sources */,
+				B10000010000000000000019 /* BrewHistoryStore.swift in Sources */,
+				B1000001000000000000001A /* BrewHistoryView.swift in Sources */,
+				B1000001000000000000001B /* BrewRecordDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -336,6 +355,7 @@
 				B20000010000000000000001 /* RatioCalculatorTests.swift in Sources */,
 				B20000010000000000000002 /* FlowRateEstimatorTests.swift in Sources */,
 				B20000010000000000000003 /* BrewSessionEngineTests.swift in Sources */,
+				B20000010000000000000004 /* BrewHistoryStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

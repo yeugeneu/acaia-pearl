@@ -4,33 +4,41 @@ import Observation
 import UIKit
 #endif
 
-/// Bridges `ScaleService`, `BrewSessionEngine`, `RecipeStore`, `AppSettings`, and `HapticsService`
-/// into a single cohesive controller for the guided pour-over experience.
+/// Bridges `ScaleService`, `BrewSessionEngine`, `RecipeStore`, `AppSettings`, `BrewHistoryStore`,
+/// and `HapticsService` into a single cohesive controller for the guided pour-over experience.
 @MainActor
 @Observable
 public final class BrewCoordinator {
     public let scaleService: ScaleService
     public let recipeStore: RecipeStore
     public let settings: AppSettings
+    @ObservationIgnored public let historyStore: BrewHistoryStore?
     @ObservationIgnored public let haptics: HapticsService
     @ObservationIgnored public let sound: SoundFeedbackService
 
     public private(set) var engine: BrewSessionEngine
     public private(set) var lastCueBannerText: String?
+    /// Most recently persisted SwiftData record for the currently completed brew session.
+    public private(set) var latestSavedRecord: BrewRecord?
 
     @ObservationIgnored private var clockTask: Task<Void, Never>?
     @ObservationIgnored private var lastTickTimestamp: TimeInterval?
+    @ObservationIgnored private var activeBrewSamples: [BrewSamplePoint] = []
+    @ObservationIgnored private var lastRecordedSampleElapsed: TimeInterval = -1
+    @ObservationIgnored private var hasLoggedCurrentBrew: Bool = false
 
     public init(
         scaleService: ScaleService,
         recipeStore: RecipeStore,
         settings: AppSettings,
+        historyStore: BrewHistoryStore? = nil,
         haptics: HapticsService = HapticsService(),
         sound: SoundFeedbackService = SoundFeedbackService()
     ) {
         self.scaleService = scaleService
         self.recipeStore = recipeStore
         self.settings = settings
+        self.historyStore = historyStore
         self.haptics = haptics
         self.sound = sound
         self.engine = BrewSessionEngine(
@@ -85,6 +93,24 @@ public final class BrewCoordinator {
         }
     }
 
+    /// Applies a saved brew record's recipe, dose, and ratio back to the active brew configuration.
+    public func loadParameters(from record: BrewRecord) {
+        let targetRecipeID: UUID? = {
+            if let savedID = record.recipeID,
+               recipeStore.recipes.contains(where: { $0.id == savedID }) {
+                return savedID
+            }
+            return recipeStore.recipes.first(where: { $0.method == record.method })?.id
+        }()
+
+        recipeStore.applyBrewParameters(
+            recipeID: targetRecipeID,
+            doseGrams: max(1, record.doseGrams),
+            ratio: max(1, record.targetRatio)
+        )
+        syncRecipeAndSettings()
+    }
+
     // MARK: - Brew Lifecycle Controls
 
     /// Begins a guided brew:
@@ -92,6 +118,7 @@ public final class BrewCoordinator {
     /// - Otherwise starts immediately.
     public func startGuidedBrew() async {
         syncRecipeAndSettings()
+        resetSessionRecordingState()
         lastCueBannerText = nil
 
         if settings.autoStartEnabled && scaleService.isConnected {
@@ -111,6 +138,7 @@ public final class BrewCoordinator {
     /// Manually starts the brew immediately (also usable to override `.armed` without waiting for pour).
     public func startBrewImmediately() async {
         syncRecipeAndSettings()
+        resetSessionRecordingState()
         if scaleService.isConnected {
             await scaleService.tare()
             engine.didTare()
@@ -119,6 +147,7 @@ public final class BrewCoordinator {
             }
         }
         let cues = engine.startImmediately()
+        captureBrewSample(force: true)
         handleCues(cues)
         startClockLoop()
         updateScreenAwakeState()
@@ -155,6 +184,7 @@ public final class BrewCoordinator {
         if scaleService.isConnected && settings.syncScaleTimer {
             await scaleService.stopTimer()
         }
+        recordCompletedBrewIfNeeded()
         handleCues(cues)
         updateScreenAwakeState()
     }
@@ -164,6 +194,7 @@ public final class BrewCoordinator {
         stopClockLoop()
         engine.reset()
         engine.updateStages(recipeStore.activeScaledStages)
+        resetSessionRecordingState()
         lastCueBannerText = nil
         if scaleService.isConnected && settings.syncScaleTimer {
             await scaleService.stopTimer()
@@ -187,6 +218,7 @@ public final class BrewCoordinator {
         let cues = engine.processWeight(grams: grams, at: timestamp)
 
         if previousPhase == .armed && engine.phase == .brewing {
+            captureBrewSample(force: true)
             startClockLoop()
             if scaleService.isConnected && settings.syncScaleTimer {
                 Task { [weak self] in
@@ -211,12 +243,14 @@ public final class BrewCoordinator {
                 self.lastTickTimestamp = now
 
                 let cues = self.engine.advanceTime(by: delta)
+                self.captureBrewSample(force: false)
                 self.handleCues(cues)
 
                 if self.engine.phase == .completed {
                     if self.scaleService.isConnected && self.settings.syncScaleTimer {
                         await self.scaleService.stopTimer()
                     }
+                    self.recordCompletedBrewIfNeeded()
                     self.stopClockLoop()
                     self.updateScreenAwakeState()
                     return
@@ -229,6 +263,64 @@ public final class BrewCoordinator {
         clockTask?.cancel()
         clockTask = nil
         lastTickTimestamp = nil
+    }
+
+    // MARK: - SwiftData Brew History Logging
+
+    private func resetSessionRecordingState() {
+        latestSavedRecord = nil
+        activeBrewSamples = []
+        lastRecordedSampleElapsed = -1
+        hasLoggedCurrentBrew = false
+    }
+
+    private func captureBrewSample(force: Bool) {
+        guard engine.phase == .brewing || force else { return }
+        guard activeBrewSamples.count < 600 else { return }
+
+        let elapsed = engine.elapsedSeconds
+        if !force && (elapsed - lastRecordedSampleElapsed) < 1.0 {
+            return
+        }
+
+        lastRecordedSampleElapsed = elapsed
+        activeBrewSamples.append(
+            BrewSamplePoint(
+                elapsedSeconds: elapsed,
+                weightGrams: max(0, currentWeightGrams),
+                flowRateGramsPerSecond: max(0, flowRateGramsPerSecond)
+            )
+        )
+    }
+
+    private func recordCompletedBrewIfNeeded() {
+        guard !hasLoggedCurrentBrew else { return }
+        hasLoggedCurrentBrew = true
+
+        // Ensure the final weight/time point is captured in the pour curve.
+        if activeBrewSamples.last?.elapsedSeconds != engine.elapsedSeconds {
+            captureBrewSample(force: true)
+        }
+
+        guard let historyStore else { return }
+        let recipe = recipeStore.selectedRecipe
+        let draft = CompletedBrewDraft(
+            brewedAt: Date(),
+            recipeID: recipe.id,
+            recipeName: recipe.name,
+            recipeNameLocalizationKey: recipe.nameLocalizationKey,
+            method: recipe.method,
+            doseGrams: recipeStore.activeDoseGrams,
+            targetWaterGrams: totalTargetWaterGrams,
+            actualWaterGrams: max(0, currentWeightGrams),
+            targetRatio: recipeStore.activeRatio,
+            totalTimeSeconds: elapsedSeconds,
+            waterTemperatureCelsius: recipe.waterTemperatureCelsius,
+            grindSize: recipe.grindSizeDescription,
+            usedSimulatedScale: scaleService.transportMode == .simulated,
+            samples: activeBrewSamples
+        )
+        latestSavedRecord = historyStore.recordBrew(from: draft)
     }
 
     /// Lets the user preview the target-reached vibration and chime from Settings.

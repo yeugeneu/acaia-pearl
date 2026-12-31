@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 struct BrewView: View {
@@ -5,7 +6,10 @@ struct BrewView: View {
     @Binding var showingScaleSheet: Bool
     @Binding var showingSettingsSheet: Bool
     let onOpenCalculator: () -> Void
+    let onOpenHistory: () -> Void
     @Environment(\.locale) private var locale
+    @Environment(\.modelContext) private var modelContext
+    @State private var editingSavedRecord: BrewRecord?
 
     /// True whenever the current pour stage (or total brew) has reached its target water weight.
     private var isTargetWeightReached: Bool {
@@ -44,6 +48,12 @@ struct BrewView: View {
                     recipeSummaryCard
                     telemetryHeroCard
                     guidanceBannerCard
+                    if coordinator.phase == .completed,
+                       let savedRecord = coordinator.latestSavedRecord,
+                       savedRecord.modelContext != nil,
+                       !savedRecord.isDeleted {
+                        savedBrewLogCard(savedRecord)
+                    }
                     stageTimelineCard
                 }
                 .padding(.horizontal)
@@ -84,6 +94,12 @@ struct BrewView: View {
                     }
                     .accessibilityLabel(L10n.text("nav.settings", locale: locale))
                 }
+            }
+            .sheet(item: $editingSavedRecord) { record in
+                BrewRecordEditorSheet(record: record, recipeStore: coordinator.recipeStore)
+                    .tint(BrewTheme.accent)
+                    .preferredColorScheme(.light)
+                    .environment(\.locale, locale)
             }
         }
     }
@@ -380,6 +396,69 @@ struct BrewView: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(style.tint.opacity(0.35), lineWidth: 1)
         )
+    }
+
+    // MARK: - Saved Brew Log Card
+
+    private func savedBrewLogCard(_ record: BrewRecord) -> some View {
+        let trimmedBean = record.beanName.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(BrewTheme.targetReachedAccent)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.text("brew.savedToHistoryTitle", locale: locale))
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(BrewTheme.primaryText)
+                    Text(
+                        trimmedBean.isEmpty
+                            ? L10n.text("brew.savedToHistorySubtitle", locale: locale)
+                            : trimmedBean
+                    )
+                    .font(.caption)
+                    .foregroundStyle(BrewTheme.secondaryText)
+                    .lineLimit(1)
+                }
+
+                Spacer()
+
+                StarRatingPicker(
+                    rating: Binding(
+                        get: { record.rating },
+                        set: { newValue in
+                            record.rating = newValue
+                            try? modelContext.save()
+                        }
+                    ),
+                    starSize: 16
+                )
+            }
+
+            HStack(spacing: 10) {
+                Button {
+                    editingSavedRecord = record
+                } label: {
+                    Label(L10n.text("brew.addTastingNotes", locale: locale), systemImage: "square.and.pencil")
+                        .font(.caption.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+
+                Button {
+                    onOpenHistory()
+                } label: {
+                    Label(L10n.text("brew.viewHistory", locale: locale), systemImage: "clock.arrow.circlepath")
+                        .font(.caption.weight(.medium))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+        }
+        .cozyCard(cornerRadius: 18, padding: 14)
     }
 
     // MARK: - Stage Timeline

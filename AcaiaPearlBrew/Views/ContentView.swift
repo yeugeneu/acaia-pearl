@@ -4,6 +4,7 @@ enum AppTab: Hashable {
     case brew
     case recipes
     case calculator
+    case history
 }
 
 struct ContentView: View {
@@ -19,7 +20,8 @@ struct ContentView: View {
                 coordinator: coordinator,
                 showingScaleSheet: $showingScaleSheet,
                 showingSettingsSheet: $showingSettingsSheet,
-                onOpenCalculator: { selectedTab = .calculator }
+                onOpenCalculator: { selectedTab = .calculator },
+                onOpenHistory: { selectedTab = .history }
             )
             .tabItem {
                 Label(L10n.text("tab.brew", locale: locale), systemImage: "cup.and.saucer.fill")
@@ -55,6 +57,21 @@ struct ContentView: View {
                 Label(L10n.text("tab.calculator", locale: locale), systemImage: "scalemass.fill")
             }
             .tag(AppTab.calculator)
+
+            BrewHistoryView(
+                recipeStore: coordinator.recipeStore,
+                onBrewAgain: { record in
+                    coordinator.loadParameters(from: record)
+                    selectedTab = .brew
+                },
+                onGoToBrew: {
+                    selectedTab = .brew
+                }
+            )
+            .tabItem {
+                Label(L10n.text("tab.history", locale: locale), systemImage: "clock.arrow.circlepath")
+            }
+            .tag(AppTab.history)
         }
         .tint(BrewTheme.accent)
         .sheet(isPresented: $showingScaleSheet) {
