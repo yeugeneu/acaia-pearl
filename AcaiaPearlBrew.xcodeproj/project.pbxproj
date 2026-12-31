@@ -38,6 +38,7 @@
 		B20000010000000000000002 /* FlowRateEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000002 /* FlowRateEstimatorTests.swift */; };
 		B20000010000000000000003 /* BrewSessionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000003 /* BrewSessionEngineTests.swift */; };
 		B20000010000000000000004 /* BrewHistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000004 /* BrewHistoryStoreTests.swift */; };
+		B20000010000000000000005 /* BrewWorkflowIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000010000000000000005 /* BrewWorkflowIntegrationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +87,7 @@
 		F20000010000000000000002 /* FlowRateEstimatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowRateEstimatorTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000003 /* BrewSessionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewSessionEngineTests.swift; sourceTree = "<group>"; };
 		F20000010000000000000004 /* BrewHistoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewHistoryStoreTests.swift; sourceTree = "<group>"; };
+		F20000010000000000000005 /* BrewWorkflowIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrewWorkflowIntegrationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,6 +218,7 @@
 				F20000010000000000000002 /* FlowRateEstimatorTests.swift */,
 				F20000010000000000000003 /* BrewSessionEngineTests.swift */,
 				F20000010000000000000004 /* BrewHistoryStoreTests.swift */,
+				F20000010000000000000005 /* BrewWorkflowIntegrationTests.swift */,
 			);
 			path = AcaiaPearlBrewTests;
 			sourceTree = "<group>";
@@ -356,6 +359,7 @@
 				B20000010000000000000002 /* FlowRateEstimatorTests.swift in Sources */,
 				B20000010000000000000003 /* BrewSessionEngineTests.swift in Sources */,
 				B20000010000000000000004 /* BrewHistoryStoreTests.swift in Sources */,
+				B20000010000000000000005 /* BrewWorkflowIntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
