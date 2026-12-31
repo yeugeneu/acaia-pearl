@@ -39,9 +39,9 @@ struct BrewHistoryStoreTests {
 
         let secondDraft = CompletedBrewDraft(
             brewedAt: later,
-            recipeID: BuiltInRecipes.kalitaWave.id,
-            recipeName: BuiltInRecipes.kalitaWave.name,
-            recipeNameLocalizationKey: BuiltInRecipes.kalitaWave.nameLocalizationKey,
+            recipeID: BuiltInRecipes.kalitaWave185.id,
+            recipeName: BuiltInRecipes.kalitaWave185.name,
+            recipeNameLocalizationKey: BuiltInRecipes.kalitaWave185.nameLocalizationKey,
             method: .kalitaWave,
             doseGrams: 20.0,
             targetWaterGrams: 320.0,

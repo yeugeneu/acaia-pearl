@@ -152,9 +152,9 @@ struct BrewWorkflowIntegrationTests {
 
         // 5. Switch to a different recipe, then trigger "Brew Again" from the saved record
         await coordinator.resetBrew()
-        reloadedStore.select(BuiltInRecipes.chemex, applyDefaults: true)
+        reloadedStore.select(BuiltInRecipes.classicChemex, applyDefaults: true)
         coordinator.syncRecipeAndSettings()
-        #expect(reloadedStore.selectedRecipe.id == BuiltInRecipes.chemex.id)
+        #expect(reloadedStore.selectedRecipe.id == BuiltInRecipes.classicChemex.id)
 
         coordinator.loadParameters(from: saved)
         #expect(reloadedStore.selectedRecipe.id == customRecipe.id)
