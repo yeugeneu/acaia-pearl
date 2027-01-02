@@ -1,0 +1,25 @@
+# Xcode
+xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.xcscmblueprint
+*.xccheckout
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Local signing & certificates (never commit personal Team IDs or credentials)
+Config/Local.xcconfig
+*.local.xcconfig
+*.mobileprovision
+*.cer
+*.p12
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store

@@ -1,0 +1,8 @@
+// Copy this file to Config/Local.xcconfig (gitignored) so your personal Xcode signing
+// Team ID and Bundle Identifier never dirty git or conflict on `git pull`.
+//
+// Find your Team ID in Xcode (Settings -> Accounts -> Team) or inside your current
+// project.pbxproj `DEVELOPMENT_TEAM` line.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+APP_BUNDLE_IDENTIFIER = com.yourname.acaiapearlbrew
+TESTS_BUNDLE_IDENTIFIER = com.yourname.acaiapearlbrew.tests
