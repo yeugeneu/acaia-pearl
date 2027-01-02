@@ -56,20 +56,18 @@ struct AcaiaPearlBrewApp: App {
     }
 }
 
-/// Seamless SwiftUI handoff matching the native `UILaunchScreen` (`LaunchBackground` + centered `LaunchIcon`)
-/// before softly fading into the main pour-over interface.
+/// Seamless SwiftUI handoff matching `LaunchScreen.storyboard` (edge-to-edge full-page `LaunchSplash`
+/// with `scaleAspectFill`) before softly fading into the main pour-over interface.
 private struct LaunchSplashView: View {
     var body: some View {
-        ZStack {
-            Color("LaunchBackground")
-                .ignoresSafeArea()
-
-            Image("LaunchIcon")
+        GeometryReader { proxy in
+            Image("LaunchSplash")
                 .resizable()
-                .scaledToFit()
-                .frame(width: 180, height: 180)
-                .shadow(color: BrewTheme.cardShadow, radius: 16, x: 0, y: 8)
+                .scaledToFill()
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .clipped()
         }
+        .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 }
